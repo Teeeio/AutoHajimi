@@ -1,0 +1,38 @@
+clean_oldschool:
+  manualness: 0.25
+  beat_jitter_ms: 4
+  pitch_jitter_cents: 8
+  fade_scale: 1.0
+  repeat_bias: 0.4
+  long_chunk_bias: 0.4
+  roughness_weight: 0.08
+
+hard_mad:
+  manualness: 0.65
+  beat_jitter_ms: 14
+  pitch_jitter_cents: 35
+  fade_scale: 0.65
+  repeat_bias: 0.85
+  long_chunk_bias: 0.55
+  roughness_weight: 0.16
+
+low_quality_2012:
+  manualness: 0.75
+  beat_jitter_ms: 18
+  pitch_jitter_cents: 45
+  fade_scale: 0.5
+  repeat_bias: 0.9
+  long_chunk_bias: 0.5
+  roughness_weight: 0.22
+  post_fx:
+    bitcrush: true
+    mp3_like_lowpass: true
+
+long_chunk_focus:
+  manualness: 0.45
+  beat_jitter_ms: 8
+  pitch_jitter_cents: 20
+  fade_scale: 0.8
+  repeat_bias: 0.3
+  long_chunk_bias: 0.95
+  roughness_weight: 0.12

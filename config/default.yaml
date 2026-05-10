@@ -1,0 +1,30 @@
+sample_rate: 44100
+channels: 2
+bit_depth: float32
+
+paths:
+  corpus_dir: data/corpus
+  output_dir: data/outputs
+
+ingest:
+  normalize_peak_db: -1.0
+  min_segment_sec: 0.035
+  max_segment_sec: 8.0
+  onset_threshold: 0.35
+
+planning:
+  beam_size: 32
+  candidates_per_slot: 20
+  candidates_per_phrase: 12
+  max_events_per_phrase: 128
+  allow_unknown_license: false
+
+render:
+  default_fade_in_sec: 0.002
+  default_fade_out_sec: 0.006
+  limiter_peak_db: -0.8
+  master_gain_db: -1.5
+
+rpp:
+  create_item_level_project: true
+  create_stem_level_project: true
