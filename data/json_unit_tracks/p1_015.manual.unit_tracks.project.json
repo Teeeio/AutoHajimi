@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "mode": "unit_tracks",
+  "asset_id": "p1_015",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_015_啊哈.wav",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "source_material_id": "p1_015",
+  "source_material_text": "啊哈",
+  "derived_from": {
+    "short": "data/json/p1_015.manual.units.project.json",
+    "medium": "data/json_long_units/p1_015.manual.long_units.project.json"
+  },
+  "tracks": [
+    {
+      "name": "short",
+      "label": "短",
+      "segments": [
+        {
+          "start": 1.07,
+          "end": 1.81,
+          "text": "啊哈",
+          "source_material_id": "p1_015",
+          "source_units": []
+        }
+      ]
+    },
+    {
+      "name": "medium",
+      "label": "中",
+      "segments": [
+        {
+          "start": 1.07,
+          "end": 1.81,
+          "text": "啊哈",
+          "source_material_id": "p1_015",
+          "source_units": [
+            {
+              "start": 1.07,
+              "end": 1.81,
+              "text": "啊哈"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "long",
+      "label": "长",
+      "segments": [
+        {
+          "start": 1.07,
+          "end": 1.81,
+          "text": "啊哈",
+          "source_material_id": "p1_015",
+          "source_units": [
+            {
+              "start": 1.07,
+              "end": 1.81,
+              "text": "啊哈"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

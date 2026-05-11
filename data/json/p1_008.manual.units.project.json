@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "exported_at": "2026-05-11T06:50:23.635Z",
+  "mode": "unit",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_008_diangun_笑传之操操比。老爷爷，我给你踩背来喽！哇呜.wav",
+  "source_json_path": "data/units/BV1QZgzzGEBK_manual/p1_008.units.draft.json",
+  "source_material_id": "p1_008",
+  "source_material_text": "电棍笑传之操操比。老爷爷，我给你踩背来喽！哇呜",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "asset_id": "p1_008",
+  "asr": {
+    "source_material_id": "p1_008",
+    "source_material_text": "电棍笑传之操操比。老爷爷，我给你踩背来喽！哇呜",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_008_diangun_笑传之操操比。老爷爷，我给你踩背来喽！哇呜.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "start": 0,
+        "end": 0.59,
+        "text": "电棍",
+        "source_material_id": "p1_008"
+      },
+      {
+        "start": 1.78,
+        "end": 2.95,
+        "text": "操操比",
+        "source_material_id": "p1_008"
+      },
+      {
+        "start": 4.14,
+        "end": 5.48,
+        "text": "老爷爷",
+        "source_material_id": "p1_008"
+      },
+      {
+        "start": 5.534,
+        "end": 7.93,
+        "text": "我给你踩背来喽",
+        "source_material_id": "p1_008"
+      }
+    ]
+  },
+  "lab": {
+    "source_material_id": "p1_008",
+    "source_material_text": "电棍笑传之操操比。老爷爷，我给你踩背来喽！哇呜",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_008_diangun_笑传之操操比。老爷爷，我给你踩背来喽！哇呜.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "text": "电棍",
+        "type": "syllable",
+        "start_sec": 0,
+        "end_sec": 0.59,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.75,
+        "roughness": 0.6
+      },
+      {
+        "text": "操操比",
+        "type": "phrase",
+        "start_sec": 1.78,
+        "end_sec": 2.95,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      },
+      {
+        "text": "老爷爷",
+        "type": "phrase",
+        "start_sec": 4.14,
+        "end_sec": 5.48,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      },
+      {
+        "text": "我给你踩背来喽",
+        "type": "phrase",
+        "start_sec": 5.534,
+        "end_sec": 7.93,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      }
+    ]
+  }
+}

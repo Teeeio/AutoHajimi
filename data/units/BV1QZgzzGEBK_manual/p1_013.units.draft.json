@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "segmentation_level": "unit",
+  "draft_source": "manual_export",
+  "manual_project_path": "data/json/p1_013.manual.units.project.json",
+  "source_material_id": "p1_013",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_013_欧耶_欧耶.wav",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "source_text": "欧耶 欧耶",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 1.01,
+      "text": "欧耶"
+    }
+  ]
+}

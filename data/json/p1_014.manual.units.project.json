@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "exported_at": "2026-05-11T06:57:15.328Z",
+  "mode": "unit",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_014_我草，我草，bin.wav",
+  "source_json_path": "data/units/BV1QZgzzGEBK_manual/p1_014.units.draft.json",
+  "source_material_id": "p1_014",
+  "source_material_text": "我草，我草，bin",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "asset_id": "p1_014",
+  "asr": {
+    "source_material_id": "p1_014",
+    "source_material_text": "我草，我草，bin",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_014_我草，我草，bin.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "start": 0,
+        "end": 0.83,
+        "text": "我草",
+        "source_material_id": "p1_014"
+      },
+      {
+        "start": 2.116,
+        "end": 3.93,
+        "text": "我草 冰！",
+        "source_material_id": "p1_014"
+      },
+      {
+        "start": 2.22,
+        "end": 2.86,
+        "text": "我草",
+        "source_material_id": "p1_014"
+      },
+      {
+        "start": 2.92,
+        "end": 3.91,
+        "text": "冰",
+        "source_material_id": "p1_014"
+      }
+    ]
+  },
+  "lab": {
+    "source_material_id": "p1_014",
+    "source_material_text": "我草，我草，bin",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_014_我草，我草，bin.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "text": "我草",
+        "type": "phrase",
+        "start_sec": 0,
+        "end_sec": 0.83,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      },
+      {
+        "text": "我草 冰！",
+        "type": "phrase",
+        "start_sec": 2.116,
+        "end_sec": 3.93,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      },
+      {
+        "text": "我草",
+        "type": "syllable",
+        "start_sec": 2.22,
+        "end_sec": 2.86,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.75,
+        "roughness": 0.6
+      },
+      {
+        "text": "冰",
+        "type": "phrase",
+        "start_sec": 2.92,
+        "end_sec": 3.91,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      }
+    ]
+  }
+}

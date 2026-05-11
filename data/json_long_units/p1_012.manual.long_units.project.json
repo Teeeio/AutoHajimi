@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "exported_at": "2026-05-11T06:53:45.641Z",
+  "mode": "long_unit",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_012_啊_~_啊~.wav",
+  "source_json_path": "data/units/BV1QZgzzGEBK_manual/p1_012.units.draft.json",
+  "source_material_id": "p1_012",
+  "source_material_text": "啊 ~ 啊~",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "asset_id": "p1_012",
+  "asr": {
+    "source_material_id": "p1_012",
+    "source_material_text": "啊 ~ 啊~",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_012_啊_~_啊~.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "start": 0.14,
+        "end": 1.08,
+        "text": "啊",
+        "source_material_id": "p1_012",
+        "source_units": [
+          {
+            "start": 0.14,
+            "end": 1.08,
+            "text": "啊"
+          }
+        ]
+      }
+    ]
+  },
+  "lab": {
+    "source_material_id": "p1_012",
+    "source_material_text": "啊 ~ 啊~",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_012_啊_~_啊~.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "text": "啊",
+        "type": "phrase",
+        "start_sec": 0.14,
+        "end_sec": 1.08,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 0.14,
+            "end": 1.08,
+            "text": "啊"
+          }
+        ]
+      }
+    ]
+  },
+  "derived_from": "data/json/p1_012.manual.units.project.json",
+  "merge_policy": {
+    "type": "repeat_adjacent_same_text",
+    "max_gap": 0.35,
+    "max_duration": 4.0,
+    "max_chars": 18
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source_id": "BV1QZgzzGEBK_p1_021_我们来接。",
+  "segments": [
+    {
+      "text": "我们来接。",
+      "type": "phrase",
+      "start_sec": 0.0,
+      "end_sec": 1.67,
+      "recognizability": 0.55,
+      "stretchability": 0.55,
+      "repeatability": 0.45,
+      "roughness": 0.6
+    }
+  ]
+}

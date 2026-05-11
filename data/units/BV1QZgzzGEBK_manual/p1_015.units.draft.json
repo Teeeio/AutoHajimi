@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "segmentation_level": "unit",
+  "draft_source": "manual_export",
+  "manual_project_path": "data/json/p1_015.manual.units.project.json",
+  "source_material_id": "p1_015",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_015_啊哈.wav",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "source_text": "啊哈",
+  "segments": [
+    {
+      "start": 1.07,
+      "end": 1.81,
+      "text": "啊哈"
+    }
+  ]
+}

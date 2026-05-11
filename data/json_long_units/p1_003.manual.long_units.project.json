@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "exported_at": "2026-05-11T03:57:46.118Z",
+  "mode": "long_unit",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_003_pangbaobao_pangbaobao_pangbaobao_，哈基米哈基米哈基米哈基米，哈.wav",
+  "source_json_path": "data/units/BV1QZgzzGEBK_manual/p1_003.units.draft.json",
+  "source_material_id": "p1_003",
+  "source_material_text": "胖宝宝胖宝宝胖宝宝，哈基米哈基米哈基米哈基米，哈基米哈基米，好胖好可爱。小白手套哟，哎呦喂，哎呦喂，哎呦喂，哎呦喂。",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "asset_id": "p1_003",
+  "asr": {
+    "source_material_id": "p1_003",
+    "source_material_text": "胖宝宝胖宝宝胖宝宝，哈基米哈基米哈基米哈基米，哈基米哈基米，好胖好可爱。小白手套哟，哎呦喂，哎呦喂，哎呦喂，哎呦喂。",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_003_pangbaobao_pangbaobao_pangbaobao_，哈基米哈基米哈基米哈基米，哈.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 1.77,
+        "text": "胖宝宝胖宝宝",
+        "source_material_id": "p1_003",
+        "source_units": [
+          {
+            "start": 0.0,
+            "end": 0.81,
+            "text": "胖宝宝"
+          },
+          {
+            "start": 0.59,
+            "end": 1.77,
+            "text": "胖宝宝"
+          }
+        ]
+      },
+      {
+        "start": 2.75,
+        "end": 4.32,
+        "text": "哈基米哈基米",
+        "source_material_id": "p1_003",
+        "source_units": [
+          {
+            "start": 2.75,
+            "end": 3.54,
+            "text": "哈基米"
+          },
+          {
+            "start": 3.59,
+            "end": 4.32,
+            "text": "哈基米"
+          }
+        ]
+      },
+      {
+        "start": 4.35,
+        "end": 6.13,
+        "text": "哈基米哈基米",
+        "source_material_id": "p1_003",
+        "source_units": [
+          {
+            "start": 4.35,
+            "end": 5.07,
+            "text": "哈基米"
+          },
+          {
+            "start": 5.1,
+            "end": 6.13,
+            "text": "哈基米"
+          }
+        ]
+      },
+      {
+        "start": 6.19,
+        "end": 9.101,
+        "text": "哈基米哈基米",
+        "source_material_id": "p1_003",
+        "source_units": [
+          {
+            "start": 6.19,
+            "end": 7.42,
+            "text": "哈基米"
+          },
+          {
+            "start": 7.49,
+            "end": 9.101,
+            "text": "哈基米"
+          }
+        ]
+      },
+      {
+        "start": 9.38,
+        "end": 11.277,
+        "text": "好胖好可爱",
+        "source_material_id": "p1_003",
+        "source_units": [
+          {
+            "start": 9.38,
+            "end": 11.277,
+            "text": "好胖好可爱"
+          }
+        ]
+      },
+      {
+        "start": 12.207,
+        "end": 13.56,
+        "text": "小白手套哟",
+        "source_material_id": "p1_003",
+        "source_units": [
+          {
+            "start": 12.207,
+            "end": 13.56,
+            "text": "小白手套哟"
+          }
+        ]
+      },
+      {
+        "start": 13.573,
+        "end": 15.45,
+        "text": "诶呦喂诶呦喂",
+        "source_material_id": "p1_003",
+        "source_units": [
+          {
+            "start": 13.573,
+            "end": 14.28,
+            "text": "诶呦喂"
+          },
+          {
+            "start": 14.371,
+            "end": 15.45,
+            "text": "诶呦喂"
+          }
+        ]
+      },
+      {
+        "start": 15.554,
+        "end": 17.01,
+        "text": "诶呦喂诶呦喂",
+        "source_material_id": "p1_003",
+        "source_units": [
+          {
+            "start": 15.554,
+            "end": 16.21,
+            "text": "诶呦喂"
+          },
+          {
+            "start": 16.24,
+            "end": 17.01,
+            "text": "诶呦喂  "
+          }
+        ]
+      }
+    ]
+  },
+  "lab": {
+    "source_material_id": "p1_003",
+    "source_material_text": "胖宝宝胖宝宝胖宝宝，哈基米哈基米哈基米哈基米，哈基米哈基米，好胖好可爱。小白手套哟，哎呦喂，哎呦喂，哎呦喂，哎呦喂。",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_003_pangbaobao_pangbaobao_pangbaobao_，哈基米哈基米哈基米哈基米，哈.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "text": "胖宝宝胖宝宝",
+        "type": "phrase",
+        "start_sec": 0.0,
+        "end_sec": 1.77,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.7,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 0.0,
+            "end": 0.81,
+            "text": "胖宝宝"
+          },
+          {
+            "start": 0.59,
+            "end": 1.77,
+            "text": "胖宝宝"
+          }
+        ]
+      },
+      {
+        "text": "哈基米哈基米",
+        "type": "phrase",
+        "start_sec": 2.75,
+        "end_sec": 4.32,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.7,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 2.75,
+            "end": 3.54,
+            "text": "哈基米"
+          },
+          {
+            "start": 3.59,
+            "end": 4.32,
+            "text": "哈基米"
+          }
+        ]
+      },
+      {
+        "text": "哈基米哈基米",
+        "type": "phrase",
+        "start_sec": 4.35,
+        "end_sec": 6.13,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.7,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 4.35,
+            "end": 5.07,
+            "text": "哈基米"
+          },
+          {
+            "start": 5.1,
+            "end": 6.13,
+            "text": "哈基米"
+          }
+        ]
+      },
+      {
+        "text": "哈基米哈基米",
+        "type": "phrase",
+        "start_sec": 6.19,
+        "end_sec": 9.101,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.7,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 6.19,
+            "end": 7.42,
+            "text": "哈基米"
+          },
+          {
+            "start": 7.49,
+            "end": 9.101,
+            "text": "哈基米"
+          }
+        ]
+      },
+      {
+        "text": "好胖好可爱",
+        "type": "phrase",
+        "start_sec": 9.38,
+        "end_sec": 11.277,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 9.38,
+            "end": 11.277,
+            "text": "好胖好可爱"
+          }
+        ]
+      },
+      {
+        "text": "小白手套哟",
+        "type": "phrase",
+        "start_sec": 12.207,
+        "end_sec": 13.56,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 12.207,
+            "end": 13.56,
+            "text": "小白手套哟"
+          }
+        ]
+      },
+      {
+        "text": "诶呦喂诶呦喂",
+        "type": "phrase",
+        "start_sec": 13.573,
+        "end_sec": 15.45,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.7,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 13.573,
+            "end": 14.28,
+            "text": "诶呦喂"
+          },
+          {
+            "start": 14.371,
+            "end": 15.45,
+            "text": "诶呦喂"
+          }
+        ]
+      },
+      {
+        "text": "诶呦喂诶呦喂",
+        "type": "phrase",
+        "start_sec": 15.554,
+        "end_sec": 17.01,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.7,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 15.554,
+            "end": 16.21,
+            "text": "诶呦喂"
+          },
+          {
+            "start": 16.24,
+            "end": 17.01,
+            "text": "诶呦喂  "
+          }
+        ]
+      }
+    ]
+  },
+  "derived_from": "data/json/p1_003.manual.units.project.json",
+  "merge_policy": {
+    "type": "repeat_adjacent_same_text",
+    "max_gap": 0.35,
+    "max_duration": 4.0,
+    "max_chars": 18
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source_id": "BV1QZgzzGEBK_p1_020_老爷爷，我给你踩背来喽！",
+  "segments": [
+    {
+      "text": "老爷爷，我给你踩背来喽！",
+      "type": "phrase",
+      "start_sec": 0.0,
+      "end_sec": 3.83,
+      "recognizability": 0.55,
+      "stretchability": 0.55,
+      "repeatability": 0.45,
+      "roughness": 0.6
+    }
+  ]
+}

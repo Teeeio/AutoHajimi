@@ -1,0 +1,15 @@
+{
+  "source_id": "BV1QZgzzGEBK_p1_043_我怎么能叫成这样的？",
+  "segments": [
+    {
+      "text": "我怎么能叫成这样的？",
+      "type": "phrase",
+      "start_sec": 0.0,
+      "end_sec": 1.04,
+      "recognizability": 0.55,
+      "stretchability": 0.55,
+      "repeatability": 0.45,
+      "roughness": 0.6
+    }
+  ]
+}

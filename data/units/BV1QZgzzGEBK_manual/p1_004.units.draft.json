@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "segmentation_level": "unit",
+  "draft_source": "manual_export",
+  "manual_project_path": "data/json/p1_004.manual.units.project.json",
+  "source_material_id": "p1_004",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_004_楼上的下来搞核算！_dingdong_鸡，_dingdong_鸡。大狗大狗嚼嚼嚼。带身份身份证，.wav",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "source_text": "楼上的下来搞核算！ 叮咚鸡，叮咚鸡。大狗大狗嚼嚼嚼。带身份身份证，一段一段带一段。叮咚鸡，叮咚鸡。大狗大狗嚼嚼嚼。带薯鸡带薯鸡，出示出示健康码",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.886,
+      "text": "楼上的下来搞核算！r"
+    },
+    {
+      "start": 2.886,
+      "end": 3.9,
+      "text": " 叮咚鸡"
+    },
+    {
+      "start": 3.92,
+      "end": 4.842,
+      "text": " 叮咚鸡"
+    },
+    {
+      "start": 4.9,
+      "end": 6.72,
+      "text": "大狗大狗嚼嚼嚼"
+    },
+    {
+      "start": 6.77,
+      "end": 8.56,
+      "text": "带身份身份证"
+    },
+    {
+      "start": 8.62,
+      "end": 10.476,
+      "text": "一段一段带一段"
+    },
+    {
+      "start": 10.476,
+      "end": 12.334,
+      "text": "叮咚鸡，叮咚鸡。"
+    },
+    {
+      "start": 12.334,
+      "end": 14.227,
+      "text": "大狗大狗嚼嚼嚼"
+    },
+    {
+      "start": 14.227,
+      "end": 16.106,
+      "text": "带手机带手机"
+    },
+    {
+      "start": 16.124,
+      "end": 17.97,
+      "text": "出示出示健康码"
+    }
+  ]
+}

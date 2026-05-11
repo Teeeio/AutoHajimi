@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "exported_at": "2026-05-11T04:20:56.745Z",
+  "mode": "unit",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_005_咪。离离原上咪，一岁一咪咪。野火哈基米，春风吹又咪。.wav",
+  "source_json_path": "data/units/BV1QZgzzGEBK_manual/p1_005.units.draft.json",
+  "source_material_id": "p1_005",
+  "source_material_text": "咪。离离原上咪，一岁一咪咪。野火哈基米，春风吹又咪。",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "asset_id": "p1_005",
+  "asr": {
+    "source_material_id": "p1_005",
+    "source_material_text": "咪。离离原上咪，一岁一咪咪。野火哈基米，春风吹又咪。",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_005_咪。离离原上咪，一岁一咪咪。野火哈基米，春风吹又咪。.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "start": 0.196,
+        "end": 0.712,
+        "text": "咪",
+        "source_material_id": "p1_005"
+      },
+      {
+        "start": 1.26,
+        "end": 3.05,
+        "text": "离离原上咪",
+        "source_material_id": "p1_005"
+      },
+      {
+        "start": 3.2,
+        "end": 5.16,
+        "text": "一岁一咪咪",
+        "source_material_id": "p1_005"
+      },
+      {
+        "start": 5.187,
+        "end": 7.04,
+        "text": "野火哈基米",
+        "source_material_id": "p1_005"
+      },
+      {
+        "start": 7.208,
+        "end": 9.346,
+        "text": "春风吹又咪",
+        "source_material_id": "p1_005"
+      }
+    ]
+  },
+  "lab": {
+    "source_material_id": "p1_005",
+    "source_material_text": "咪。离离原上咪，一岁一咪咪。野火哈基米，春风吹又咪。",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_005_咪。离离原上咪，一岁一咪咪。野火哈基米，春风吹又咪。.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "text": "咪",
+        "type": "syllable",
+        "start_sec": 0.196,
+        "end_sec": 0.712,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.75,
+        "roughness": 0.6
+      },
+      {
+        "text": "离离原上咪",
+        "type": "phrase",
+        "start_sec": 1.26,
+        "end_sec": 3.05,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      },
+      {
+        "text": "一岁一咪咪",
+        "type": "phrase",
+        "start_sec": 3.2,
+        "end_sec": 5.16,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      },
+      {
+        "text": "野火哈基米",
+        "type": "phrase",
+        "start_sec": 5.187,
+        "end_sec": 7.04,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      },
+      {
+        "text": "春风吹又咪",
+        "type": "phrase",
+        "start_sec": 7.208,
+        "end_sec": 9.346,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "exported_at": "2026-05-11T06:54:08.308Z",
+  "mode": "long_unit",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_013_欧耶_欧耶.wav",
+  "source_json_path": "data/units/BV1QZgzzGEBK_manual/p1_013.units.draft.json",
+  "source_material_id": "p1_013",
+  "source_material_text": "欧耶 欧耶",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "asset_id": "p1_013",
+  "asr": {
+    "source_material_id": "p1_013",
+    "source_material_text": "欧耶 欧耶",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_013_欧耶_欧耶.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "start": 0.05,
+        "end": 1.01,
+        "text": "欧耶",
+        "source_material_id": "p1_013",
+        "source_units": [
+          {
+            "start": 0.05,
+            "end": 1.01,
+            "text": "欧耶"
+          }
+        ]
+      }
+    ]
+  },
+  "lab": {
+    "source_material_id": "p1_013",
+    "source_material_text": "欧耶 欧耶",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_013_欧耶_欧耶.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "text": "欧耶",
+        "type": "phrase",
+        "start_sec": 0.05,
+        "end_sec": 1.01,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 0.05,
+            "end": 1.01,
+            "text": "欧耶"
+          }
+        ]
+      }
+    ]
+  },
+  "derived_from": "data/json/p1_013.manual.units.project.json",
+  "merge_policy": {
+    "type": "repeat_adjacent_same_text",
+    "max_gap": 0.35,
+    "max_duration": 4.0,
+    "max_chars": 18
+  }
+}

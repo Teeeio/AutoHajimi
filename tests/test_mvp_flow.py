@@ -43,12 +43,12 @@ def test_end_to_end_mvp_flow() -> None:
     tmp_path.mkdir(parents=True)
     raw = tmp_path / "raw"
     raw.mkdir()
-    sample_path = raw / "hakimi.wav"
+    sample_path = raw / "hajimi.wav"
     write_audio(sample_path, _tone(440, 1.2), 44100)
-    (raw / "hakimi.json").write_text(
+    (raw / "hajimi.json").write_text(
         json.dumps(
             {
-                "source_id": "hakimi",
+                "source_id": "hajimi",
                 "text": "哈基米",
                 "tags": ["哈基米"],
                 "license_status": "authorized",
@@ -57,7 +57,7 @@ def test_end_to_end_mvp_flow() -> None:
         ),
         encoding="utf-8",
     )
-    (raw / "hakimi.lab.json").write_text(
+    (raw / "hajimi.lab.json").write_text(
         json.dumps(
             {
                 "segments": [

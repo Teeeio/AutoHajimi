@@ -11,9 +11,9 @@ import soundfile as sf
 
 
 TOKEN_REPLACEMENTS = {
-    "HATCHIMI": "hakimi",
-    "HACHIMI": "hakimi",
-    "HACIMI": "hakimi",
+    "HATCHIMI": "hajimi",
+    "HACHIMI": "hajimi",
+    "HACIMI": "hajimi",
     "MAMBO": "mambo",
     "ARV": "arv",
     "淡寶包": "pangbaobao",
@@ -46,8 +46,7 @@ def load_audio(path: Path) -> tuple[np.ndarray, int]:
     return y.astype(np.float32), sr
 
 
-def write_clip(source_wav: Path, out_wav: Path, start: float, end: float) -> None:
-    y, sr = load_audio(source_wav)
+def write_clip(y: np.ndarray, sr: int, out_wav: Path, start: float, end: float) -> None:
     start_i = max(0, int(round(start * sr)))
     end_i = min(len(y), int(round(end * sr)))
     clip = y[start_i:end_i]
@@ -55,12 +54,12 @@ def write_clip(source_wav: Path, out_wav: Path, start: float, end: float) -> Non
     sf.write(str(out_wav), clip, sr)
 
 
-def split_long_segment(segment: dict, max_sec: float) -> list[dict]:
+def split_long_segment(segment: dict, max_sec: float, mode: str) -> list[dict]:
     start = float(segment["start"])
     end = float(segment["end"])
     text = str(segment.get("text", "")).strip()
     duration = end - start
-    if duration <= max_sec:
+    if mode == "none" or duration <= max_sec:
         return [segment]
     words = [w for w in str(text).split() if w]
     if len(words) >= 2:
@@ -87,13 +86,41 @@ def split_long_segment(segment: dict, max_sec: float) -> list[dict]:
     ]
 
 
+def padded_boundaries(segments: list[dict], duration_sec: float, pad_start: float, pad_end: float) -> list[dict]:
+    out: list[dict] = []
+    for index, segment in enumerate(segments):
+        original_start = float(segment["start"])
+        original_end = float(segment["end"])
+        start = max(0.0, original_start - pad_start)
+        end = min(duration_sec, original_end + pad_end)
+        if index > 0:
+            prev_end = float(segments[index - 1]["end"])
+            if prev_end <= original_start:
+                start = max(start, (prev_end + original_start) / 2.0)
+        if index + 1 < len(segments):
+            next_start = float(segments[index + 1]["start"])
+            if original_end <= next_start:
+                end = min(end, (original_end + next_start) / 2.0)
+        item = dict(segment)
+        item["start"] = start
+        item["end"] = end
+        item["asr_start"] = original_start
+        item["asr_end"] = original_end
+        out.append(item)
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-dir", default="data/authorized_sources/BV1QZgzzGEBK")
     parser.add_argument("--out-dir", default="data/authorized_sources/BV1QZgzzGEBK/segments")
     parser.add_argument("--corpus-raw-dir", default="data/corpus/raw/BV1QZgzzGEBK_asr")
     parser.add_argument("--min-sec", type=float, default=0.12)
-    parser.add_argument("--max-sec", type=float, default=4.0)
+    parser.add_argument("--max-sec", type=float, default=8.0)
+    parser.add_argument("--split-long", choices=["none", "equal"], default="none")
+    parser.add_argument("--pad-start-sec", type=float, default=0.04)
+    parser.add_argument("--pad-end-sec", type=float, default=0.30)
+    parser.add_argument("--include-word-asr", action="store_true")
     args = parser.parse_args()
 
     source_dir = Path(args.source_dir)
@@ -104,12 +131,17 @@ def main() -> int:
 
     manifest_rows: list[dict] = []
     for asr_path in sorted((source_dir / "asr").glob("p*.asr.json")):
+        if ".words." in asr_path.name and not args.include_word_asr:
+            continue
         part = asr_path.stem.split(".")[0]
         source_wav = source_dir / f"{part}.wav"
+        source_audio, source_sr = load_audio(source_wav)
+        source_duration = len(source_audio) / float(source_sr)
         data = json.loads(asr_path.read_text(encoding="utf-8"))
         index = 1
-        for original in data.get("segments", []):
-            for segment in split_long_segment(original, args.max_sec):
+        originals = sorted(data.get("segments", []), key=lambda item: (float(item["start"]), float(item["end"])))
+        for original in padded_boundaries(originals, source_duration, args.pad_start_sec, args.pad_end_sec):
+            for segment in split_long_segment(original, args.max_sec, args.split_long):
                 start = float(segment["start"])
                 end = float(segment["end"])
                 text = str(segment.get("text", "")).strip()
@@ -120,9 +152,9 @@ def main() -> int:
                 segment_id = f"BV1QZgzzGEBK_{part}_{index:03d}_{slug}"
                 wav_name = f"{segment_id}.wav"
                 out_wav = out_dir / wav_name
-                write_clip(source_wav, out_wav, start, end)
+                write_clip(source_audio, source_sr, out_wav, start, end)
                 raw_wav = corpus_raw / wav_name
-                write_clip(source_wav, raw_wav, start, end)
+                write_clip(source_audio, source_sr, raw_wav, start, end)
                 metadata = {
                     "source_id": segment_id,
                     "text": text,
@@ -164,6 +196,8 @@ def main() -> int:
                         "start_sec": round(start, 3),
                         "end_sec": round(end, 3),
                         "duration_sec": round(duration, 3),
+                        "asr_start_sec": round(float(segment.get("asr_start", start)), 3),
+                        "asr_end_sec": round(float(segment.get("asr_end", end)), 3),
                         "text": text,
                         "wav_path": str(out_wav),
                         "corpus_wav_path": str(raw_wav),

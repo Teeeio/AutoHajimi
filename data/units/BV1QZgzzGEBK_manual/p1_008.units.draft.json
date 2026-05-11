@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "segmentation_level": "unit",
+  "draft_source": "manual_export",
+  "manual_project_path": "data/json/p1_008.manual.units.project.json",
+  "source_material_id": "p1_008",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_008_diangun_笑传之操操比。老爷爷，我给你踩背来喽！哇呜.wav",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "source_text": "电棍笑传之操操比。老爷爷，我给你踩背来喽！哇呜",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.59,
+      "text": "电棍"
+    },
+    {
+      "start": 1.78,
+      "end": 2.95,
+      "text": "操操比"
+    },
+    {
+      "start": 4.14,
+      "end": 5.48,
+      "text": "老爷爷"
+    },
+    {
+      "start": 5.534,
+      "end": 7.93,
+      "text": "我给你踩背来喽"
+    }
+  ]
+}

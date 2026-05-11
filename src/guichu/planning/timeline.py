@@ -77,7 +77,7 @@ def plan_timelines(
                 events=events,
                 source_song_path=analysis.song_path,
                 metadata={
-                    "generator": "hakimi-guichu-autotuner",
+                    "generator": "hajimi-guichu-autotuner",
                     "version": "0.1.0",
                     "variant": variant + 1,
                     "seed": seed + variant,

@@ -1,0 +1,15 @@
+{
+  "source_id": "BV1QZgzzGEBK_p1_011_天天的哈鸡米哈鸡米哈鸡米哈鸡米，你哈牛魔啊，我啊米诺。",
+  "segments": [
+    {
+      "text": "天天的哈鸡米哈鸡米哈鸡米哈鸡米，你哈牛魔啊，我啊米诺。",
+      "type": "phrase",
+      "start_sec": 0.0,
+      "end_sec": 4.63,
+      "recognizability": 0.55,
+      "stretchability": 0.55,
+      "repeatability": 0.45,
+      "roughness": 0.6
+    }
+  ]
+}

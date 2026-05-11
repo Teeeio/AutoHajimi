@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "segmentation_level": "unit",
+  "draft_source": "manual_export",
+  "manual_project_path": "data/json/p1_003.manual.units.project.json",
+  "source_material_id": "p1_003",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_003_pangbaobao_pangbaobao_pangbaobao_，哈基米哈基米哈基米哈基米，哈.wav",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "source_text": "胖宝宝胖宝宝胖宝宝，哈基米哈基米哈基米哈基米，哈基米哈基米，好胖好可爱。小白手套哟，哎呦喂，哎呦喂，哎呦喂，哎呦喂。",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.81,
+      "text": "胖宝宝"
+    },
+    {
+      "start": 0.59,
+      "end": 1.77,
+      "text": "胖宝宝"
+    },
+    {
+      "start": 2.75,
+      "end": 3.54,
+      "text": "哈基米"
+    },
+    {
+      "start": 3.59,
+      "end": 4.32,
+      "text": "哈基米"
+    },
+    {
+      "start": 4.35,
+      "end": 5.07,
+      "text": "哈基米"
+    },
+    {
+      "start": 5.1,
+      "end": 6.13,
+      "text": "哈基米"
+    },
+    {
+      "start": 6.19,
+      "end": 7.42,
+      "text": "哈基米"
+    },
+    {
+      "start": 7.49,
+      "end": 9.101,
+      "text": "哈基米"
+    },
+    {
+      "start": 9.38,
+      "end": 11.277,
+      "text": "好胖好可爱"
+    },
+    {
+      "start": 12.207,
+      "end": 13.56,
+      "text": "小白手套哟"
+    },
+    {
+      "start": 13.573,
+      "end": 14.28,
+      "text": "诶呦喂"
+    },
+    {
+      "start": 14.371,
+      "end": 15.45,
+      "text": "诶呦喂"
+    },
+    {
+      "start": 15.554,
+      "end": 16.21,
+      "text": "诶呦喂"
+    },
+    {
+      "start": 16.24,
+      "end": 17.01,
+      "text": "诶呦喂  "
+    }
+  ]
+}

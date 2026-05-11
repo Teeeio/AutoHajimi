@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "exported_at": "2026-05-11T06:52:07.079Z",
+  "mode": "unit",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_010_你永远是中国人.wav",
+  "source_json_path": "data/units/BV1QZgzzGEBK_manual/p1_010.units.draft.json",
+  "source_material_id": "p1_010",
+  "source_material_text": "你永远是中国人",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "asset_id": "p1_010",
+  "asr": {
+    "source_material_id": "p1_010",
+    "source_material_text": "你永远是中国人",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_010_你永远是中国人.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "start": 0.033,
+        "end": 3.04,
+        "text": "你永远是中国人",
+        "source_material_id": "p1_010"
+      }
+    ]
+  },
+  "lab": {
+    "source_material_id": "p1_010",
+    "source_material_text": "你永远是中国人",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_010_你永远是中国人.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "text": "你永远是中国人",
+        "type": "phrase",
+        "start_sec": 0.033,
+        "end_sec": 3.04,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      }
+    ]
+  }
+}

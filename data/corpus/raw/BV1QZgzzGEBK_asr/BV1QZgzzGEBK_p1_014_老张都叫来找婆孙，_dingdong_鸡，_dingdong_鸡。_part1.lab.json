@@ -1,0 +1,15 @@
+{
+  "source_id": "BV1QZgzzGEBK_p1_014_老张都叫来找婆孙，_dingdong_鸡，_dingdong_鸡。_part1",
+  "segments": [
+    {
+      "text": "老张都叫来找婆孙，叮咚鸡，叮咚鸡。_part1",
+      "type": "phrase",
+      "start_sec": 0.0,
+      "end_sec": 3.4,
+      "recognizability": 0.55,
+      "stretchability": 0.55,
+      "repeatability": 0.45,
+      "roughness": 0.6
+    }
+  ]
+}

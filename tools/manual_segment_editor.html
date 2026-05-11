@@ -1,0 +1,1483 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hajimi Manual Segment Editor</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fa;
+      --panel: #ffffff;
+      --text: #18202a;
+      --muted: #687386;
+      --line: #d7dce4;
+      --blue: #1769e0;
+      --green: #16875d;
+      --red: #c73535;
+      --amber: #b26b00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      letter-spacing: 0;
+    }
+    header {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 650;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 430px;
+      height: calc(100vh - 56px);
+      min-height: 0;
+      overflow: hidden;
+    }
+    .workspace {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto 86px minmax(220px, 1fr) auto;
+      gap: 8px;
+      padding: 10px;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .sidebar {
+      min-width: 0;
+      border-left: 1px solid var(--line);
+      background: var(--panel);
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .bar, .transport, .exports {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .transport {
+      justify-content: space-between;
+    }
+    .left-tools, .right-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button, .file-label {
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      padding: 0 10px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    button:hover, .file-label:hover { border-color: #aeb8c6; }
+    button.primary { background: var(--blue); color: white; border-color: var(--blue); }
+    button.green { background: var(--green); color: white; border-color: var(--green); }
+    button.red { color: var(--red); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    input[type="file"] { display: none; }
+    input[type="range"] { width: 140px; }
+    .field {
+      display: inline-grid;
+      gap: 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .field input {
+      height: 28px;
+      width: 82px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0 8px;
+      font: inherit;
+      color: var(--text);
+    }
+    select {
+      height: 34px;
+      min-width: 190px;
+      max-width: 320px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      padding: 0 8px;
+      font: inherit;
+      font-size: 13px;
+    }
+    .wave-shell {
+      min-height: 220px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+    .overview-shell {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 24px 1fr;
+      min-height: 0;
+    }
+    .overview-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      background: #fbfcfd;
+    }
+    .timeline {
+      height: 30px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfd;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    #overview { cursor: pointer; }
+    .status {
+      color: var(--muted);
+      font-size: 13px;
+      min-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .side-head {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+    }
+    .side-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .side-title strong { font-size: 15px; }
+    .segments {
+      min-height: 0;
+      overflow: auto;
+    }
+    #trackSelect { display: none; }
+    .track-group {
+      border-bottom: 6px solid #e6eaf0;
+      background: #fff;
+    }
+    .track-group[data-track="short"] { background: #f2f7ff; }
+    .track-group[data-track="medium"] { background: #f0fbf5; }
+    .track-group[data-track="long"] { background: #fff7ed; }
+    .track-heading {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .track-heading[data-track="short"] { background: #dcecff; color: #1459c9; }
+    .track-heading[data-track="medium"] { background: #d9f6e7; color: #087244; }
+    .track-heading[data-track="long"] { background: #ffe3bd; color: #9a4f00; }
+    .track-heading.active { box-shadow: inset 4px 0 0 currentColor; }
+    .segment {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 10px;
+      display: grid;
+      gap: 6px;
+      background: #fff;
+    }
+    .segment.active {
+      background: #eef5ff;
+      box-shadow: inset 3px 0 0 var(--blue);
+    }
+    .track-group[data-track="short"] .segment { background: #f8fbff; }
+    .track-group[data-track="medium"] .segment { background: #f7fdf9; }
+    .track-group[data-track="long"] .segment { background: #fffaf3; }
+    .track-group[data-track="short"] .segment.active { background: #e5f0ff; box-shadow: inset 4px 0 0 #1769e0; }
+    .track-group[data-track="medium"] .segment.active { background: #e0f8eb; box-shadow: inset 4px 0 0 #16875d; }
+    .track-group[data-track="long"] .segment.active { background: #ffeacc; box-shadow: inset 4px 0 0 #bf6a02; }
+    .seg-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .seg-index {
+      width: 28px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+    .seg-time {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+    .nudge {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .segment input[type="number"], .segment input[type="text"], .segment textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0 8px;
+      font: inherit;
+      font-size: 12px;
+    }
+    .segment input[type="number"], .segment input[type="text"] { height: 30px; }
+    .segment textarea {
+      height: 58px;
+      resize: vertical;
+      min-height: 40px;
+      max-height: 150px;
+      line-height: 1.35;
+      padding: 6px 8px;
+    }
+    .small-btn {
+      height: 28px;
+      padding: 0 8px;
+      font-size: 12px;
+    }
+    .exports {
+      border-width: 1px 0 0 0;
+      border-radius: 0;
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-content: start;
+    }
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .kbd {
+      display: inline-block;
+      min-width: 18px;
+      padding: 1px 5px;
+      border: 1px solid var(--line);
+      border-bottom-color: #b6bdc8;
+      border-radius: 4px;
+      background: #fff;
+      color: var(--text);
+      font-size: 11px;
+      text-align: center;
+    }
+    @media (max-width: 980px) {
+      main { grid-template-columns: 1fr; height: auto; overflow: visible; }
+      .workspace { overflow: visible; }
+      .sidebar { border-left: 0; border-top: 1px solid var(--line); min-height: 460px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Hajimi Manual Segment Editor</h1>
+    <div class="status" id="status">选择音频开始编辑</div>
+  </header>
+  <main>
+    <section class="workspace">
+      <div class="bar">
+        <select id="assetSelect" title="选择素材">
+          <option value="">整段 p1 素材级</option>
+        </select>
+        <select id="unitVersion" title="词元版本">
+          <option value="manual">最小词元</option>
+          <option value="long">长词元</option>
+          <option value="tracks">短/中/长三轨</option>
+        </select>
+        <select id="trackSelect" title="当前轨道">
+          <option value="short">短</option>
+          <option value="medium">中</option>
+          <option value="long">长</option>
+        </select>
+        <button id="loadAsset" type="button">加载素材</button>
+        <button id="autoLoad" class="primary" type="button">重新载入默认素材</button>
+        <label class="file-label">替换音频<input id="audioFile" type="file" accept="audio/*"></label>
+        <label class="file-label">替换 ASR JSON<input id="jsonFile" type="file" accept=".json,application/json"></label>
+        <span class="hint">默认自动加载 `p1.wav` 和素材级草稿 `asr/p1.materials.draft.json`。</span>
+      </div>
+
+      <div class="overview-shell">
+        <div class="overview-title">
+          <span>全局波形 / 点击跳转，拖拽窗口可快速定位</span>
+          <span id="viewRange">0.000 - 0.000</span>
+        </div>
+        <canvas id="overview"></canvas>
+      </div>
+
+      <div class="wave-shell">
+        <canvas class="timeline" id="ruler"></canvas>
+        <canvas id="wave"></canvas>
+      </div>
+
+      <div class="transport">
+        <div class="left-tools">
+          <button id="play" class="primary" type="button" disabled>播放</button>
+          <button id="stop" type="button" disabled>停止</button>
+          <button id="addAtPlayhead" type="button" disabled>在播放点新建段</button>
+          <button id="splitAtPlayhead" type="button" disabled>在播放点切开</button>
+          <button id="mergeNext" type="button" disabled>合并下一段</button>
+        </div>
+        <div class="right-tools">
+          <label class="field">缩放<input id="zoom" type="range" min="1" max="220" value="20" disabled></label>
+          <label class="field">微调(ms)<input id="nudgeMs" type="number" min="1" step="1" value="20"></label>
+          <label class="field">吸附(ms)<input id="snapMs" type="number" min="0" step="5" value="10"></label>
+          <label class="field">前留(ms)<input id="padStart" type="number" min="0" step="5" value="40"></label>
+          <label class="field">后留(ms)<input id="padEnd" type="number" min="0" step="5" value="300"></label>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="side-head">
+        <div class="side-title">
+          <strong>Segments</strong>
+          <span class="status" id="count">0 段</span>
+        </div>
+        <div class="hint">
+          快捷键：<span class="kbd">Space</span> 播放/暂停，
+          <span class="kbd">R</span> 重播当前段，
+          <span class="kbd">A</span> 新段，
+          <span class="kbd">S</span> 切开，
+          <span class="kbd">Delete</span> 删除。
+        </div>
+      </div>
+      <div class="segments" id="segments"></div>
+      <div class="exports">
+        <button id="sortClean" type="button">排序/清理</button>
+        <button id="restoreFirst" type="button">恢复首段</button>
+        <button id="resetDraft" class="red" type="button">重载默认</button>
+        <button id="downloadProject" class="green" type="button">统一导出</button>
+        <button id="downloadAsr" class="green" type="button">导出 ASR JSON</button>
+        <button id="downloadLab" type="button">导出 LAB JSON</button>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const state = {
+      audioBuffer: null,
+      audioUrl: null,
+      audio: new Audio(),
+      peaks: [],
+      duration: 0,
+      segments: [],
+      tracks: null,
+      activeTrack: "short",
+      active: -1,
+      zoom: 1,
+      offset: 0,
+      drag: null,
+      playTimer: null,
+    };
+    const currentProject = {
+      mode: "material",
+      source_id: "BV1QZgzzGEBK",
+      part: "p1",
+      audio_path: "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+      source_json_path: "data/authorized_sources/BV1QZgzzGEBK/asr/p1.materials.draft.json",
+      source_material_id: null,
+      source_material_text: null,
+      parent_audio_path: null,
+      asset_id: null,
+    };
+
+    const el = (id) => document.getElementById(id);
+    const wave = el("wave");
+    const ruler = el("ruler");
+    const overview = el("overview");
+    const wctx = wave.getContext("2d");
+    const rctx = ruler.getContext("2d");
+    const octx = overview.getContext("2d");
+    const DEFAULT_AUDIO_URL = "/data/authorized_sources/BV1QZgzzGEBK/p1.wav";
+    const DEFAULT_ASR_URL = "/data/authorized_sources/BV1QZgzzGEBK/asr/p1.materials.draft.json";
+    const ASSET_INDEX_URL = "/data/units/BV1QZgzzGEBK_manual/assets.json";
+    const STORAGE_KEY = "hajimi.manualSegmentEditor.BV1QZgzzGEBK.p1.materials.text.v1";
+    let activeStorageKey = STORAGE_KEY;
+
+    function setStatus(text) { el("status").textContent = text; }
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function snap(t) {
+      const step = Number(el("snapMs").value || 0) / 1000;
+      return step > 0 ? Math.round(t / step) * step : t;
+    }
+    function visibleDuration() { return state.duration / state.zoom; }
+    function timeToX(t) { return (t - state.offset) / visibleDuration() * wave.clientWidth; }
+    function xToTime(x) { return snap(state.offset + x / wave.clientWidth * visibleDuration()); }
+    function resizeCanvas(canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function fmt(t) { return Number(t).toFixed(3); }
+    function scheduleSave() {
+      window.clearTimeout(scheduleSave.timer);
+      scheduleSave.timer = window.setTimeout(saveDraft, 120);
+    }
+    function saveDraft() {
+      const payload = {
+        version: 1,
+        saved_at: new Date().toISOString(),
+        mode: currentProject.mode,
+        source_id: currentProject.source_id,
+        part: currentProject.part,
+        audio_path: currentProject.audio_path,
+        source_json_path: currentProject.source_json_path,
+        source_material_id: currentProject.source_material_id,
+        source_material_text: currentProject.source_material_text,
+        parent_audio_path: currentProject.parent_audio_path,
+        asset_id: currentProject.asset_id,
+        active_track: state.activeTrack,
+        tracks: serializeTracks(),
+        segments: serializeSegments(state.segments),
+      };
+      localStorage.setItem(activeStorageKey, JSON.stringify(payload));
+      setStatus(`已自动保存 ${state.segments.length} 段 / ${new Date().toLocaleTimeString()}`);
+    }
+    function loadDraft() {
+      const raw = localStorage.getItem(activeStorageKey);
+      if (!raw) return false;
+      const data = JSON.parse(raw);
+      if (Array.isArray(data.tracks)) {
+        loadTracksProject(data, data.active_track || state.activeTrack);
+      } else if (Array.isArray(data.segments)) {
+        state.tracks = null;
+        state.segments = normalizeSegments(data.segments);
+      } else {
+        return false;
+      }
+      sortClean(false);
+      state.active = state.segments.length ? 0 : -1;
+      renderSegments();
+      drawAll();
+      setStatus(`已恢复浏览器草稿 ${state.segments.length} 段`);
+      return true;
+    }
+
+    function normalizeSegments(segments) {
+      return (segments || []).map(s => ({
+        start: Number(s.start ?? s.start_sec),
+        end: Number(s.end ?? s.end_sec),
+        text: String(s.text ?? ""),
+        source_material_id: s.source_material_id,
+        source_units: s.source_units || [],
+      })).filter(s => Number.isFinite(s.start) && Number.isFinite(s.end) && s.end > s.start);
+    }
+
+    function serializeSegments(segments) {
+      return (segments || []).map(s => {
+        const item = {
+          start: Number(fmt(s.start)),
+          end: Number(fmt(s.end)),
+          text: s.text,
+        };
+        if (s.source_material_id) item.source_material_id = s.source_material_id;
+        if (Array.isArray(s.source_units) && s.source_units.length) item.source_units = s.source_units;
+        return item;
+      });
+    }
+
+    function serializeTracks() {
+      if (!Array.isArray(state.tracks)) return null;
+      return state.tracks.map(track => ({
+        name: track.name,
+        label: track.label || trackLabel(track.name),
+        segments: serializeSegments(track.segments),
+      }));
+    }
+
+    function trackLabel(name) {
+      return ({ short: "短", medium: "中", long: "长" })[name] || name;
+    }
+
+    function loadTracksProject(data, preferredTrack = "short") {
+      state.tracks = (data.tracks || []).map(track => ({
+        name: track.name,
+        label: track.label || trackLabel(track.name),
+        segments: normalizeSegments(track.segments),
+      }));
+      const nextTrack = state.tracks.find(t => t.name === preferredTrack) || state.tracks[0];
+      state.activeTrack = nextTrack ? nextTrack.name : "short";
+      state.segments = nextTrack ? nextTrack.segments : [];
+      el("trackSelect").value = state.activeTrack;
+    }
+
+    function setActiveTrack(name) {
+      if (!Array.isArray(state.tracks)) return;
+      const track = state.tracks.find(t => t.name === name) || state.tracks[0];
+      if (!track) return;
+      state.activeTrack = track.name;
+      state.segments = track.segments;
+      state.active = state.segments.length ? Math.min(Math.max(state.active, 0), state.segments.length - 1) : -1;
+      el("trackSelect").value = state.activeTrack;
+      renderSegments();
+      drawAll();
+      scheduleSave();
+    }
+
+    async function loadAudio(file) {
+      if (state.audioUrl) URL.revokeObjectURL(state.audioUrl);
+      state.audioUrl = URL.createObjectURL(file);
+      state.audio.src = state.audioUrl;
+      const data = await file.arrayBuffer();
+      const ac = new AudioContext();
+      state.audioBuffer = await ac.decodeAudioData(data.slice(0));
+      await ac.close();
+      state.duration = state.audioBuffer.duration;
+      state.zoom = Number(el("zoom").value || 20);
+      buildPeaks();
+      enableControls(true);
+      setStatus(`${file.name} / ${fmt(state.duration)}s`);
+      drawAll();
+    }
+
+    async function loadAudioFromUrl(url) {
+      if (state.audioUrl) URL.revokeObjectURL(state.audioUrl);
+      setStatus(`正在加载音频 ${url}`);
+      const response = await fetch(encodeURI(url));
+      if (!response.ok) throw new Error(`audio fetch failed: ${response.status}`);
+      const data = await response.arrayBuffer();
+      const blob = new Blob([data], { type: response.headers.get("content-type") || "audio/wav" });
+      state.audioUrl = URL.createObjectURL(blob);
+      state.audio.src = state.audioUrl;
+      const ac = new AudioContext();
+      state.audioBuffer = await ac.decodeAudioData(data.slice(0));
+      await ac.close();
+      state.duration = state.audioBuffer.duration;
+      state.zoom = Number(el("zoom").value || 20);
+      buildPeaks();
+      enableControls(true);
+      setStatus(`已加载默认音频 / ${fmt(state.duration)}s`);
+      drawAll();
+    }
+
+    async function loadJsonFromUrl(url, fallbackUrl = null) {
+      setStatus(`正在加载分段 ${url}`);
+      let response = await fetch(encodeURI(url));
+      let loadedUrl = url;
+      if (!response.ok && fallbackUrl) {
+        response = await fetch(encodeURI(fallbackUrl));
+        loadedUrl = fallbackUrl;
+      }
+      if (!response.ok) throw new Error(`json fetch failed: ${response.status}`);
+      const data = await response.json();
+      if (!loadDraft()) {
+        if (Array.isArray(data.tracks)) {
+          loadTracksProject(data, state.activeTrack);
+        } else {
+          state.tracks = null;
+          state.segments = parseSegmentsJson(data);
+        }
+        sortClean(false);
+        state.active = state.segments.length ? 0 : -1;
+        renderSegments();
+        drawAll();
+        saveDraft();
+        currentProject.source_json_path = loadedUrl.replace(/^\//, "");
+        setStatus(`已自动载入 ${state.segments.length} 个分段`);
+      }
+    }
+
+    async function loadDefaultSegments() {
+      const response = await fetch(DEFAULT_ASR_URL);
+      if (!response.ok) throw new Error(`json fetch failed: ${response.status}`);
+      return parseSegmentsJson(await response.json());
+    }
+
+    async function restoreFirstSegment() {
+      try {
+        const defaults = await loadDefaultSegments();
+        if (!defaults.length) return;
+        const first = defaults[0];
+        const overlapIndex = state.segments.findIndex(seg => Math.abs(seg.start - first.start) < 0.5 || Math.abs(seg.end - first.end) < 0.5);
+        if (overlapIndex >= 0) {
+          state.segments[overlapIndex] = first;
+          state.active = overlapIndex;
+        } else {
+          state.segments.unshift(first);
+          state.active = 0;
+        }
+        sortClean(false);
+        renderSegments();
+        drawAll();
+        saveDraft();
+        setStatus("已恢复首段");
+      } catch (err) {
+        console.error(err);
+        setStatus(`恢复首段失败：${err.message}`);
+      }
+    }
+
+    async function resetDraftFromDefault() {
+      if (!confirm("确认丢弃浏览器草稿并重载默认素材级分段？")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      try {
+        const defaults = await loadDefaultSegments();
+        state.segments = defaults;
+        sortClean(false);
+        state.active = state.segments.length ? 0 : -1;
+        renderSegments();
+        drawAll();
+        saveDraft();
+        setStatus(`已重载默认分段 ${state.segments.length} 段`);
+      } catch (err) {
+        console.error(err);
+        setStatus(`重载默认失败：${err.message}`);
+      }
+    }
+
+    async function autoLoadDefault() {
+      try {
+        activeStorageKey = STORAGE_KEY;
+        state.tracks = null;
+        state.activeTrack = "short";
+        el("trackSelect").value = state.activeTrack;
+        Object.assign(currentProject, {
+          mode: "material",
+          source_id: "BV1QZgzzGEBK",
+          part: "p1",
+          audio_path: "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+          source_json_path: "data/authorized_sources/BV1QZgzzGEBK/asr/p1.materials.draft.json",
+          source_material_id: null,
+          source_material_text: null,
+          parent_audio_path: null,
+          asset_id: null,
+        });
+        await loadAudioFromUrl(DEFAULT_AUDIO_URL);
+        await loadJsonFromUrl(DEFAULT_ASR_URL);
+      } catch (err) {
+        console.error(err);
+        setStatus(`默认素材加载失败：${err.message}`);
+      }
+    }
+
+    async function loadAssetIndex() {
+      const response = await fetch(ASSET_INDEX_URL);
+      if (!response.ok) return;
+      const data = await response.json();
+      const select = el("assetSelect");
+      for (const asset of data.assets || []) {
+        const option = document.createElement("option");
+        option.value = JSON.stringify(asset);
+        option.textContent = asset.label;
+        select.appendChild(option);
+      }
+    }
+
+    async function loadSelectedAsset() {
+      const raw = el("assetSelect").value;
+      if (!raw) {
+        await autoLoadDefault();
+        return;
+      }
+      const asset = JSON.parse(raw);
+      const version = el("unitVersion").value || "manual";
+      activeStorageKey = `hajimi.manualSegmentEditor.unit.${asset.id}.${version}.v1`;
+      state.segments = [];
+      state.tracks = null;
+      state.activeTrack = "short";
+      el("trackSelect").value = state.activeTrack;
+      state.active = -1;
+      state.offset = 0;
+      state.audio.pause();
+      renderSegments();
+      drawAll();
+      Object.assign(currentProject, {
+        mode: version === "tracks" ? "unit_tracks" : "unit",
+        source_id: "BV1QZgzzGEBK",
+        part: "p1",
+        audio_path: asset.audio_url.replace(/^\//, ""),
+        source_json_path: asset.json_url.replace(/^\//, ""),
+        source_material_id: asset.id,
+        source_material_text: asset.text,
+        parent_audio_path: "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+        asset_id: asset.id,
+      });
+      const primaryJsonUrl = version === "tracks"
+        ? `/data/json_unit_tracks/${asset.id}.manual.unit_tracks.project.json`
+        : version === "long"
+          ? `/data/json_long_units/${asset.id}.manual.long_units.project.json`
+          : `/data/json/${asset.id}.manual.units.project.json`;
+      await loadAudioFromUrl(asset.audio_url);
+      await loadJsonFromUrl(primaryJsonUrl, asset.json_url);
+      state.offset = 0;
+      state.active = state.segments.length ? 0 : -1;
+      renderSegments();
+      drawAll();
+      const versionLabel = version === "tracks" ? "短/中/长三轨" : version === "long" ? "长词元" : "最小词元";
+      setStatus(`已加载单素材 ${asset.id} / ${versionLabel}`);
+    }
+
+    function buildPeaks() {
+      const channel = state.audioBuffer.getChannelData(0);
+      const target = 12000;
+      const block = Math.max(1, Math.floor(channel.length / target));
+      const peaks = [];
+      for (let i = 0; i < channel.length; i += block) {
+        let min = 0, max = 0;
+        for (let j = 0; j < block && i + j < channel.length; j++) {
+          const v = channel[i + j];
+          if (v < min) min = v;
+          if (v > max) max = v;
+        }
+        peaks.push([min, max]);
+      }
+      state.peaks = peaks;
+    }
+
+    function enableControls(on) {
+      ["play", "stop", "addAtPlayhead", "splitAtPlayhead", "mergeNext", "zoom"].forEach(id => el(id).disabled = !on);
+    }
+
+    function parseSegmentsJson(data) {
+      if (data && data.asr && Array.isArray(data.asr.segments)) {
+        return normalizeSegments(data.asr.segments);
+      }
+      if (Array.isArray(data.segments)) {
+        return normalizeSegments(data.segments);
+      }
+      if (Array.isArray(data.transcripts)) {
+        const out = [];
+        for (const tr of data.transcripts) {
+          for (const s of (tr.sentences || [])) {
+            out.push({
+              start: Number(s.begin_time) / 1000,
+              end: Number(s.end_time) / 1000,
+              text: String(s.text || ""),
+            });
+          }
+        }
+        return out.filter(s => s.end > s.start);
+      }
+      return [];
+    }
+
+    function loadJsonFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const data = JSON.parse(reader.result);
+        if (Array.isArray(data.tracks)) {
+          loadTracksProject(data, state.activeTrack);
+        } else {
+          state.tracks = null;
+          state.segments = parseSegmentsJson(data);
+        }
+        sortClean(false);
+        state.active = state.segments.length ? 0 : -1;
+        renderSegments();
+        drawAll();
+        saveDraft();
+        setStatus(`已载入 ${state.segments.length} 个 ASR 分段`);
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function drawAll() {
+      resizeCanvas(wave);
+      resizeCanvas(ruler);
+      resizeCanvas(overview);
+      drawOverview();
+      drawRuler();
+      drawWave();
+    }
+
+    function drawOverview() {
+      const width = overview.clientWidth;
+      const height = overview.clientHeight;
+      octx.clearRect(0, 0, width, height);
+      octx.fillStyle = "#ffffff";
+      octx.fillRect(0, 0, width, height);
+      if (!state.peaks.length) return;
+      const mid = height / 2;
+      octx.strokeStyle = "#b5bfcd";
+      octx.beginPath();
+      for (let x = 0; x < width; x++) {
+        const p = state.peaks[Math.floor(x / width * state.peaks.length)] || [0, 0];
+        octx.moveTo(x, mid + p[0] * mid * 0.88);
+        octx.lineTo(x, mid + p[1] * mid * 0.88);
+      }
+      octx.stroke();
+      if (Array.isArray(state.tracks)) {
+        const laneHeight = height / Math.max(1, state.tracks.length);
+        state.tracks.forEach((track, trackIdx) => {
+          const top = trackIdx * laneHeight;
+          const color = track.name === state.activeTrack ? "rgba(23,105,224,.26)" : "rgba(22,135,93,.12)";
+          track.segments.forEach((seg) => {
+            const x1 = seg.start / state.duration * width;
+            const x2 = seg.end / state.duration * width;
+            octx.fillStyle = color;
+            octx.fillRect(x1, top, Math.max(1, x2 - x1), laneHeight);
+          });
+        });
+      } else {
+        state.segments.forEach((seg, idx) => {
+          const x1 = seg.start / state.duration * width;
+          const x2 = seg.end / state.duration * width;
+          octx.fillStyle = idx === state.active ? "rgba(23,105,224,.28)" : "rgba(22,135,93,.13)";
+          octx.fillRect(x1, 0, Math.max(1, x2 - x1), height);
+        });
+      }
+      const visStart = state.offset / state.duration * width;
+      const visEnd = (state.offset + visibleDuration()) / state.duration * width;
+      octx.fillStyle = "rgba(23,105,224,.09)";
+      octx.fillRect(visStart, 0, visEnd - visStart, height);
+      octx.strokeStyle = "#1769e0";
+      octx.lineWidth = 2;
+      octx.strokeRect(visStart, 1, Math.max(2, visEnd - visStart), height - 2);
+      const px = (state.audio.currentTime || 0) / state.duration * width;
+      octx.strokeStyle = "#c73535";
+      octx.beginPath();
+      octx.moveTo(px, 0);
+      octx.lineTo(px, height);
+      octx.stroke();
+      el("viewRange").textContent = `${fmt(state.offset)} - ${fmt(Math.min(state.duration, state.offset + visibleDuration()))}`;
+    }
+
+    function drawRuler() {
+      const width = ruler.clientWidth;
+      const height = ruler.clientHeight;
+      rctx.clearRect(0, 0, width, height);
+      rctx.fillStyle = "#fbfcfd";
+      rctx.fillRect(0, 0, width, height);
+      if (!state.duration) return;
+      const vis = visibleDuration();
+      const rough = vis / 10;
+      const steps = [0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 60];
+      const step = steps.find(s => s >= rough) || 120;
+      rctx.strokeStyle = "#cbd2dc";
+      rctx.fillStyle = "#687386";
+      rctx.font = "12px Segoe UI";
+      const first = Math.ceil(state.offset / step) * step;
+      for (let t = first; t <= state.offset + vis; t += step) {
+        const x = timeToX(t);
+        rctx.beginPath();
+        rctx.moveTo(x, 0);
+        rctx.lineTo(x, height);
+        rctx.stroke();
+        rctx.fillText(fmt(t), x + 4, 20);
+      }
+    }
+
+    function drawWave() {
+      const width = wave.clientWidth;
+      const height = wave.clientHeight;
+      wctx.clearRect(0, 0, width, height);
+      wctx.fillStyle = "#ffffff";
+      wctx.fillRect(0, 0, width, height);
+      if (!state.peaks.length) {
+        wctx.fillStyle = "#687386";
+        wctx.fillText("选择音频文件", 18, 28);
+        return;
+      }
+      const mid = height / 2;
+      drawAmplitudeBands(width, height, mid);
+      const startRatio = state.offset / state.duration;
+      const endRatio = (state.offset + visibleDuration()) / state.duration;
+      const startPeak = Math.floor(startRatio * state.peaks.length);
+      const endPeak = Math.ceil(endRatio * state.peaks.length);
+      wctx.strokeStyle = "#26384f";
+      wctx.lineWidth = 1.35;
+      wctx.beginPath();
+      for (let x = 0; x < width; x++) {
+        const p0 = Math.floor(startPeak + x / width * (endPeak - startPeak));
+        const p = state.peaks[clamp(p0, 0, state.peaks.length - 1)] || [0, 0];
+        wctx.moveTo(x, mid + p[0] * mid * 0.92);
+        wctx.lineTo(x, mid + p[1] * mid * 0.92);
+      }
+      wctx.stroke();
+
+      if (Array.isArray(state.tracks)) {
+        drawTrackOverlays();
+      } else {
+        state.segments.forEach((seg, idx) => drawSegmentOverlay(seg, idx));
+      }
+      drawPlayhead();
+    }
+
+    function drawAmplitudeBands(width, height, mid) {
+      wctx.strokeStyle = "#edf0f4";
+      wctx.lineWidth = 1;
+      for (const ratio of [0.25, 0.5, 0.75]) {
+        const y1 = mid - mid * ratio;
+        const y2 = mid + mid * ratio;
+        wctx.beginPath();
+        wctx.moveTo(0, y1); wctx.lineTo(width, y1);
+        wctx.moveTo(0, y2); wctx.lineTo(width, y2);
+        wctx.stroke();
+      }
+      wctx.strokeStyle = "#d7dce4";
+      wctx.beginPath();
+      wctx.moveTo(0, mid);
+      wctx.lineTo(width, mid);
+      wctx.stroke();
+    }
+
+    function drawTrackOverlays() {
+      const height = wave.clientHeight;
+      const gap = 7;
+      const laneHeight = (height - gap * (state.tracks.length - 1)) / Math.max(1, state.tracks.length);
+      const colors = {
+        short: ["rgba(23,105,224,.20)", "#1769e0", "rgba(220,236,255,.42)"],
+        medium: ["rgba(22,135,93,.20)", "#16875d", "rgba(217,246,231,.42)"],
+        long: ["rgba(191,106,2,.22)", "#bf6a02", "rgba(255,227,189,.46)"],
+      };
+      state.tracks.forEach((track, trackIdx) => {
+        const top = trackIdx * (laneHeight + gap);
+        const palette = colors[track.name] || ["rgba(23,105,224,.28)", "#1769e0", "rgba(220,236,255,.90)"];
+        if (trackIdx > 0) {
+          wctx.fillStyle = "#e1e6ee";
+          wctx.fillRect(0, top - gap, wave.clientWidth, gap);
+        }
+        wctx.fillStyle = palette[2];
+        wctx.fillRect(0, top, wave.clientWidth, laneHeight);
+        if (track.name === state.activeTrack) {
+          wctx.strokeStyle = palette[1];
+          wctx.lineWidth = 2;
+          wctx.strokeRect(1, top + 1, wave.clientWidth - 2, laneHeight - 2);
+        }
+        wctx.fillStyle = palette[1];
+        wctx.font = "12px Segoe UI";
+        wctx.fillText(track.label || trackLabel(track.name), 8, top + 16);
+        track.segments.forEach((seg, idx) => drawSegmentOverlay(seg, idx, top, laneHeight, palette, track.name));
+      });
+    }
+
+    function drawSegmentOverlay(seg, idx, top = 0, laneHeight = wave.clientHeight, palette = null, trackName = null) {
+      const width = wave.clientWidth;
+      const height = laneHeight;
+      const x1 = timeToX(seg.start);
+      const x2 = timeToX(seg.end);
+      if (x2 < 0 || x1 > width) return;
+      const isActive = idx === state.active && (!trackName || trackName === state.activeTrack);
+      const fill = palette ? palette[0] : "rgba(22,135,93,.12)";
+      const stroke = palette ? palette[1] : "#16875d";
+      wctx.fillStyle = isActive ? "rgba(23,105,224,.22)" : fill;
+      wctx.fillRect(x1, top, x2 - x1, height);
+      if (isActive) {
+        wctx.fillStyle = "rgba(23,105,224,.10)";
+        wctx.fillRect(0, top, x1, height);
+        wctx.fillRect(x2, top, wave.clientWidth - x2, height);
+      }
+      wctx.strokeStyle = isActive ? "#1769e0" : stroke;
+      wctx.lineWidth = isActive ? 2 : 1;
+      wctx.beginPath();
+      wctx.moveTo(x1, top); wctx.lineTo(x1, top + height);
+      wctx.moveTo(x2, top); wctx.lineTo(x2, top + height);
+      wctx.stroke();
+      if (isActive) {
+        drawHandle(x1, height, "L", top);
+        drawHandle(x2, height, "R", top);
+      }
+      wctx.fillStyle = isActive ? "#1769e0" : stroke;
+      wctx.font = "12px Segoe UI";
+      wctx.fillText(String(idx + 1), x1 + 4, top + 16);
+    }
+
+    function drawHandle(x, height, label, top = 0) {
+      wctx.fillStyle = "#1769e0";
+      wctx.fillRect(x - 5, top, 10, height);
+      wctx.fillStyle = "#fff";
+      wctx.font = "11px Segoe UI";
+      wctx.fillText(label, x - 3.5, top + 14);
+    }
+
+    function drawPlayhead() {
+      if (!state.duration) return;
+      const x = timeToX(state.audio.currentTime || 0);
+      if (x < 0 || x > wave.clientWidth) return;
+      wctx.strokeStyle = "#c73535";
+      wctx.lineWidth = 2;
+      wctx.beginPath();
+      wctx.moveTo(x, 0);
+      wctx.lineTo(x, wave.clientHeight);
+      wctx.stroke();
+    }
+
+    function renderSegments() {
+      if (Array.isArray(state.tracks)) {
+        renderTrackSegments();
+        return;
+      }
+      el("count").textContent = `${state.segments.length} 段`;
+      el("segments").innerHTML = "";
+      state.segments.forEach((seg, idx) => {
+        el("segments").appendChild(createSegmentRow(seg, idx, null));
+      });
+    }
+
+    function renderTrackSegments() {
+      const counts = state.tracks.map(track => `${trackLabel(track.name)}${track.segments.length}`).join(" / ");
+      el("count").textContent = counts;
+      el("segments").innerHTML = "";
+      state.tracks.forEach(track => {
+        const group = document.createElement("section");
+        group.className = "track-group";
+        group.dataset.track = track.name;
+        const heading = document.createElement("div");
+        heading.className = `track-heading${track.name === state.activeTrack ? " active" : ""}`;
+        heading.dataset.track = track.name;
+        heading.innerHTML = `<span>${track.label || trackLabel(track.name)}轨</span><span>${track.segments.length} 段</span>`;
+        heading.addEventListener("click", () => activateTrackSegment(track.name, Math.max(0, state.active), true));
+        group.appendChild(heading);
+        track.segments.forEach((seg, idx) => {
+          group.appendChild(createSegmentRow(seg, idx, track.name));
+        });
+        el("segments").appendChild(group);
+      });
+    }
+
+    function activateTrackSegment(trackName, idx, redraw = false) {
+      if (trackName && Array.isArray(state.tracks)) {
+        const track = state.tracks.find(t => t.name === trackName);
+        if (track) {
+          state.activeTrack = track.name;
+          state.segments = track.segments;
+          el("trackSelect").value = state.activeTrack;
+        }
+      }
+      state.active = idx;
+      if (redraw) {
+        renderSegments();
+        drawAll();
+      }
+    }
+
+    function createSegmentRow(seg, idx, trackName) {
+      const row = document.createElement("div");
+      const isActive = idx === state.active && (!trackName || trackName === state.activeTrack);
+      row.className = `segment${isActive ? " active" : ""}`;
+      row.innerHTML = `
+        <div class="seg-row">
+          <span class="seg-index">#${idx + 1}</span>
+          <button class="small-btn" data-act="play">播</button>
+          <button class="small-btn" data-act="focus">定位</button>
+          <button class="small-btn red" data-act="delete">删</button>
+        </div>
+        <div class="seg-time">
+          <input type="number" step="0.001" value="${fmt(seg.start)}" data-field="start">
+          <input type="number" step="0.001" value="${fmt(seg.end)}" data-field="end">
+          <input type="number" step="0.001" value="${fmt(seg.end - seg.start)}" data-field="duration">
+        </div>
+        <div class="nudge">
+          <button class="small-btn" data-act="startMinus">L-</button>
+          <button class="small-btn" data-act="startPlus">L+</button>
+          <button class="small-btn" data-act="endMinus">R-</button>
+          <button class="small-btn" data-act="endPlus">R+</button>
+        </div>
+        <textarea data-field="text">${escapeHtml(seg.text)}</textarea>
+      `;
+      row.addEventListener("click", (ev) => {
+        if (ev.target.matches("input, textarea")) return;
+        activateTrackSegment(trackName, idx, false);
+        const target = ev.target;
+        if (target.dataset.act === "play") playRange(seg.start, seg.end);
+        if (target.dataset.act === "focus") focusSegment(idx);
+        if (target.dataset.act === "delete") deleteSegment(idx);
+        if (target.dataset.act === "startMinus") nudgeSegment(idx, "start", -1);
+        if (target.dataset.act === "startPlus") nudgeSegment(idx, "start", 1);
+        if (target.dataset.act === "endMinus") nudgeSegment(idx, "end", -1);
+        if (target.dataset.act === "endPlus") nudgeSegment(idx, "end", 1);
+        renderSegments();
+        drawAll();
+      });
+      row.querySelectorAll("input, textarea").forEach(input => {
+        input.addEventListener("click", ev => {
+          ev.stopPropagation();
+          activateTrackSegment(trackName, idx, false);
+          drawAll();
+        });
+        input.addEventListener("pointerdown", ev => ev.stopPropagation());
+        input.addEventListener("keydown", ev => ev.stopPropagation());
+        const update = () => {
+          activateTrackSegment(trackName, idx, false);
+          const field = input.dataset.field;
+          if (field === "text") seg.text = input.value;
+          else if (field === "duration") seg.end = seg.start + Math.max(0.03, Number(input.value));
+          else seg[field] = clamp(Number(input.value), 0, state.duration || Number.MAX_SAFE_INTEGER);
+          if (seg.end <= seg.start) seg.end = seg.start + 0.05;
+          drawAll();
+          scheduleSave();
+        };
+        input.addEventListener("input", update);
+        input.addEventListener("change", update);
+      });
+      return row;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function sortClean(shouldSave = true) {
+      state.segments = state.segments
+        .map(s => ({
+          start: clamp(Number(s.start), 0, state.duration || 1e9),
+          end: clamp(Number(s.end), 0, state.duration || 1e9),
+          text: String(s.text || ""),
+          source_material_id: s.source_material_id,
+          source_units: s.source_units || [],
+        }))
+        .filter(s => s.end - s.start >= 0.03)
+        .sort((a, b) => a.start - b.start || a.end - b.end);
+      if (Array.isArray(state.tracks)) {
+        const track = state.tracks.find(t => t.name === state.activeTrack);
+        if (track) track.segments = state.segments;
+      }
+      if (shouldSave) scheduleSave();
+    }
+
+    function playRange(start, end) {
+      if (!state.audio.src) return;
+      clearInterval(state.playTimer);
+      state.audio.currentTime = clamp(start, 0, state.duration);
+      state.audio.play();
+      el("play").textContent = "暂停";
+      state.playTimer = setInterval(() => {
+        if (state.audio.currentTime >= end || state.audio.paused) {
+          state.audio.pause();
+          clearInterval(state.playTimer);
+          el("play").textContent = "播放";
+        }
+        autoScrollPlayhead();
+        drawAll();
+      }, 30);
+    }
+
+    function togglePlay() {
+      if (!state.audio.src) return;
+      if (state.audio.paused) {
+        state.audio.play();
+        el("play").textContent = "暂停";
+      } else {
+        state.audio.pause();
+        el("play").textContent = "播放";
+      }
+      drawAll();
+    }
+
+    function autoScrollPlayhead() {
+      const t = state.audio.currentTime;
+      const vis = visibleDuration();
+      if (t < state.offset || t > state.offset + vis) {
+        state.offset = clamp(t - vis * 0.2, 0, Math.max(0, state.duration - vis));
+      }
+    }
+
+    function addSegmentAt(t) {
+      const padStart = Number(el("padStart").value || 0) / 1000;
+      const padEnd = Number(el("padEnd").value || 0) / 1000;
+      const seg = { start: clamp(t - padStart, 0, state.duration), end: clamp(t + 1 + padEnd, 0, state.duration), text: "" };
+      state.segments.push(seg);
+      sortClean();
+      state.active = state.segments.indexOf(seg);
+      renderSegments();
+      drawAll();
+      scheduleSave();
+    }
+
+    function splitAt(t) {
+      const idx = state.active;
+      if (idx < 0) return;
+      const seg = state.segments[idx];
+      if (t <= seg.start + 0.05 || t >= seg.end - 0.05) return;
+      const next = { start: t, end: seg.end, text: seg.text };
+      seg.end = t;
+      state.segments.splice(idx + 1, 0, next);
+      state.active = idx + 1;
+      renderSegments();
+      drawAll();
+      scheduleSave();
+    }
+
+    function mergeNext() {
+      const idx = state.active;
+      if (idx < 0 || idx + 1 >= state.segments.length) return;
+      const a = state.segments[idx];
+      const b = state.segments[idx + 1];
+      a.end = b.end;
+      a.text = [a.text, b.text].filter(Boolean).join("");
+      state.segments.splice(idx + 1, 1);
+      renderSegments();
+      drawAll();
+      scheduleSave();
+    }
+
+    function nudgeSegment(idx, edge, direction) {
+      const seg = state.segments[idx];
+      if (!seg) return;
+      const step = Number(el("nudgeMs").value || 20) / 1000 * direction;
+      if (edge === "start") seg.start = clamp(seg.start + step, 0, seg.end - 0.03);
+      if (edge === "end") seg.end = clamp(seg.end + step, seg.start + 0.03, state.duration);
+      renderSegments();
+      drawAll();
+      scheduleSave();
+    }
+
+    function deleteSegment(idx) {
+      state.segments.splice(idx, 1);
+      state.active = Math.min(idx, state.segments.length - 1);
+      renderSegments();
+      drawAll();
+      scheduleSave();
+    }
+
+    function focusSegment(idx) {
+      const seg = state.segments[idx];
+      if (!seg || !state.duration) return;
+      if (seg.end - seg.start < visibleDuration() * 0.2) {
+        const targetZoom = clamp(state.duration / Math.max(2.0, (seg.end - seg.start) * 2.8), 1, 220);
+        state.zoom = targetZoom;
+        el("zoom").value = targetZoom;
+      }
+      const vis = visibleDuration();
+      state.offset = clamp(seg.start - vis * 0.15, 0, Math.max(0, state.duration - vis));
+    }
+
+    function hitTest(t, y = null) {
+      if (Array.isArray(state.tracks) && y !== null) {
+        const laneHeight = wave.clientHeight / Math.max(1, state.tracks.length);
+        const trackIdx = clamp(Math.floor(y / Math.max(1, laneHeight)), 0, state.tracks.length - 1);
+        const track = state.tracks[trackIdx];
+        if (track && track.name !== state.activeTrack) {
+          state.activeTrack = track.name;
+          state.segments = track.segments;
+          el("trackSelect").value = state.activeTrack;
+        }
+      }
+      const threshold = Math.max(0.035, visibleDuration() * 0.018);
+      let best = null;
+      state.segments.forEach((seg, idx) => {
+        if (Math.abs(t - seg.start) < threshold) best = { idx, edge: "start" };
+        if (Math.abs(t - seg.end) < threshold) best = { idx, edge: "end" };
+        if (t > seg.start && t < seg.end && !best) best = { idx, edge: "body" };
+      });
+      return best;
+    }
+
+    wave.addEventListener("pointerdown", (ev) => {
+      if (!state.duration) return;
+      const rect = wave.getBoundingClientRect();
+      const t = xToTime(ev.clientX - rect.left);
+      const hit = hitTest(t, ev.clientY - rect.top);
+      if (hit) {
+        state.active = hit.idx;
+        state.drag = { ...hit, startT: t, segStart: state.segments[hit.idx].start, segEnd: state.segments[hit.idx].end };
+      } else {
+        state.audio.currentTime = t;
+        state.drag = { edge: "playhead" };
+      }
+      wave.setPointerCapture(ev.pointerId);
+      renderSegments();
+      drawAll();
+    });
+
+    wave.addEventListener("pointermove", (ev) => {
+      if (!state.drag || !state.duration) return;
+      const rect = wave.getBoundingClientRect();
+      const t = xToTime(ev.clientX - rect.left);
+      const d = state.drag;
+      if (d.edge === "playhead") {
+        state.audio.currentTime = clamp(t, 0, state.duration);
+      } else {
+        const seg = state.segments[d.idx];
+        if (d.edge === "start") seg.start = clamp(t, 0, seg.end - 0.03);
+        if (d.edge === "end") seg.end = clamp(t, seg.start + 0.03, state.duration);
+        if (d.edge === "body") {
+          const delta = t - d.startT;
+          const len = d.segEnd - d.segStart;
+          seg.start = clamp(d.segStart + delta, 0, state.duration - len);
+          seg.end = seg.start + len;
+        }
+      }
+      drawAll();
+    });
+
+    wave.addEventListener("pointerup", () => {
+      state.drag = null;
+      renderSegments();
+      drawAll();
+      scheduleSave();
+    });
+
+    wave.addEventListener("wheel", (ev) => {
+      if (!state.duration) return;
+      ev.preventDefault();
+      const delta = ev.deltaY > 0 ? 1 : -1;
+      const z = clamp(state.zoom + delta * -2, 1, 120);
+      el("zoom").value = z;
+      state.zoom = z;
+      state.offset = clamp(state.offset, 0, Math.max(0, state.duration - visibleDuration()));
+      drawAll();
+    }, { passive: false });
+
+    overview.addEventListener("pointerdown", (ev) => {
+      if (!state.duration) return;
+      const rect = overview.getBoundingClientRect();
+      const t = clamp((ev.clientX - rect.left) / rect.width * state.duration, 0, state.duration);
+      const vis = visibleDuration();
+      state.offset = clamp(t - vis / 2, 0, Math.max(0, state.duration - vis));
+      state.audio.currentTime = t;
+      drawAll();
+    });
+
+    function download(name, data) {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function asrJson() {
+      sortClean(false);
+      return {
+        source_material_id: currentProject.source_material_id,
+        source_material_text: currentProject.source_material_text,
+        audio_path: currentProject.audio_path,
+        parent_audio_path: currentProject.parent_audio_path,
+        track: Array.isArray(state.tracks) ? state.activeTrack : undefined,
+        segments: serializeSegments(state.segments).map(s => ({
+          ...s,
+          source_material_id: s.source_material_id || currentProject.source_material_id,
+        })),
+      };
+    }
+
+    function labJson() {
+      sortClean(false);
+      return {
+        source_material_id: currentProject.source_material_id,
+        source_material_text: currentProject.source_material_text,
+        audio_path: currentProject.audio_path,
+        parent_audio_path: currentProject.parent_audio_path,
+        segments: state.segments.map(s => ({
+          text: s.text,
+          type: (s.end - s.start) > 0.8 ? "phrase" : "syllable",
+          start_sec: Number(fmt(s.start)),
+          end_sec: Number(fmt(s.end)),
+          recognizability: 0.65,
+          stretchability: (s.end - s.start) > 0.4 ? 0.55 : 0.35,
+          repeatability: (s.end - s.start) <= 0.8 ? 0.75 : 0.45,
+          roughness: 0.6,
+        })),
+      };
+    }
+
+    function projectJson() {
+      return {
+        version: 1,
+        exported_at: new Date().toISOString(),
+        mode: currentProject.mode,
+        source_id: currentProject.source_id,
+        part: currentProject.part,
+        audio_path: currentProject.audio_path,
+        source_json_path: currentProject.source_json_path,
+        source_material_id: currentProject.source_material_id,
+        source_material_text: currentProject.source_material_text,
+        parent_audio_path: currentProject.parent_audio_path,
+        asset_id: currentProject.asset_id,
+        active_track: state.activeTrack,
+        tracks: serializeTracks(),
+        asr: asrJson(),
+        lab: labJson(),
+      };
+    }
+
+    el("audioFile").addEventListener("change", ev => ev.target.files[0] && loadAudio(ev.target.files[0]));
+    el("jsonFile").addEventListener("change", ev => ev.target.files[0] && loadJsonFile(ev.target.files[0]));
+    el("play").addEventListener("click", togglePlay);
+    el("stop").addEventListener("click", () => { state.audio.pause(); state.audio.currentTime = 0; el("play").textContent = "播放"; drawAll(); });
+    el("zoom").addEventListener("input", ev => { state.zoom = Number(ev.target.value); state.offset = clamp(state.offset, 0, Math.max(0, state.duration - visibleDuration())); drawAll(); });
+    el("addAtPlayhead").addEventListener("click", () => addSegmentAt(state.audio.currentTime || state.offset));
+    el("splitAtPlayhead").addEventListener("click", () => splitAt(state.audio.currentTime || state.offset));
+    el("mergeNext").addEventListener("click", mergeNext);
+    el("sortClean").addEventListener("click", () => { sortClean(); renderSegments(); drawAll(); saveDraft(); });
+    el("restoreFirst").addEventListener("click", restoreFirstSegment);
+    el("resetDraft").addEventListener("click", resetDraftFromDefault);
+    function unitExportStem() {
+      if (currentProject.mode !== "unit" && currentProject.mode !== "unit_tracks") return "p1.manual";
+      const version = el("unitVersion").value;
+      if (version === "tracks") return `${currentProject.asset_id}.manual.unit_tracks`;
+      return version === "long" ? `${currentProject.asset_id}.manual.long_units` : `${currentProject.asset_id}.manual.units`;
+    }
+    el("downloadProject").addEventListener("click", () => download(`${unitExportStem()}.project.json`, projectJson()));
+    el("downloadAsr").addEventListener("click", () => download(`${unitExportStem()}.asr.json`, asrJson()));
+    el("downloadLab").addEventListener("click", () => download(`${unitExportStem()}.lab.json`, labJson()));
+    el("autoLoad").addEventListener("click", autoLoadDefault);
+    el("loadAsset").addEventListener("click", loadSelectedAsset);
+    el("assetSelect").addEventListener("change", loadSelectedAsset);
+    el("unitVersion").addEventListener("change", loadSelectedAsset);
+    el("trackSelect").addEventListener("change", ev => setActiveTrack(ev.target.value));
+    state.audio.addEventListener("timeupdate", () => { autoScrollPlayhead(); drawAll(); });
+
+    document.addEventListener("keydown", ev => {
+      if (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA") return;
+      if (ev.code === "Space") { ev.preventDefault(); togglePlay(); }
+      if (ev.key.toLowerCase() === "r" && state.active >= 0) {
+        ev.preventDefault();
+        const seg = state.segments[state.active];
+        playRange(seg.start, seg.end);
+      }
+      if (ev.key.toLowerCase() === "a") addSegmentAt(state.audio.currentTime || state.offset);
+      if (ev.key.toLowerCase() === "s") splitAt(state.audio.currentTime || state.offset);
+      if (ev.key === "Delete" && state.active >= 0) deleteSegment(state.active);
+    });
+
+    window.addEventListener("resize", drawAll);
+    drawAll();
+    loadAssetIndex();
+    autoLoadDefault();
+  </script>
+</body>
+</html>

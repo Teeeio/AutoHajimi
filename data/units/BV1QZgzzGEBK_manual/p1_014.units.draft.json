@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "segmentation_level": "unit",
+  "draft_source": "manual_export",
+  "manual_project_path": "data/json/p1_014.manual.units.project.json",
+  "source_material_id": "p1_014",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_014_我草，我草，bin.wav",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "source_text": "我草，我草，bin",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.83,
+      "text": "我草"
+    },
+    {
+      "start": 2.116,
+      "end": 3.93,
+      "text": "我草 冰！"
+    },
+    {
+      "start": 2.22,
+      "end": 2.86,
+      "text": "我草"
+    },
+    {
+      "start": 2.92,
+      "end": 3.91,
+      "text": "冰"
+    }
+  ]
+}

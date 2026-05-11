@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "mode": "unit_tracks",
+  "asset_id": "p1_001",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_001_哈基米哈基米哈基米，哈基米哦南北绿豆。阿西噶阿西噶阿西噶，哈呀库那路。哈基米哈基米哈基米，哈基米.wav",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "source_material_id": "p1_001",
+  "source_material_text": "哈基米哈基米哈基米，哈基米哦南北绿豆。阿西噶阿西噶阿西噶，哈呀库那路。哈基米哈基米哈基米，哈基米哦南北绿豆。",
+  "derived_from": {
+    "short": "data/json/p1_001.manual.units.project.json",
+    "medium": "data/json_long_units/p1_001.manual.long_units.project.json"
+  },
+  "tracks": [
+    {
+      "name": "short",
+      "label": "短",
+      "segments": [
+        {
+          "start": 0.05,
+          "end": 0.75,
+          "text": "哈基米",
+          "source_material_id": "p1_001",
+          "source_units": []
+        },
+        {
+          "start": 0.78,
+          "end": 1.23,
+          "text": "哈基米",
+          "source_material_id": "p1_001",
+          "source_units": []
+        },
+        {
+          "start": 1.27,
+          "end": 2.58,
+          "text": "哈基米",
+          "source_material_id": "p1_001",
+          "source_units": []
+        },
+        {
+          "start": 2.64,
+          "end": 5.95,
+          "text": "哈基米哦南北绿豆",
+          "source_material_id": "p1_001",
+          "source_units": []
+        },
+        {
+          "start": 5.85,
+          "end": 6.61,
+          "text": "阿西噶",
+          "source_material_id": "p1_001",
+          "source_units": []
+        },
+        {
+          "start": 6.64,
+          "end": 7.07,
+          "text": "阿西噶",
+          "source_material_id": "p1_001",
+          "source_units": []
+        },
+        {
+          "start": 7.16,
+          "end": 8.41,
+          "text": "阿西噶",
+          "source_material_id": "p1_001",
+          "source_units": []
+        },
+        {
+          "start": 8.57,
+          "end": 11.6,
+          "text": "哈呀库那路",
+          "source_material_id": "p1_001",
+          "source_units": []
+        },
+        {
+          "start": 11.62,
+          "end": 12.37,
+          "text": "哈基米",
+          "source_material_id": "p1_001",
+          "source_units": []
+        },
+        {
+          "start": 12.4,
+          "end": 12.91,
+          "text": "哈基米",
+          "source_material_id": "p1_001",
+          "source_units": []
+        },
+        {
+          "start": 12.94,
+          "end": 14.14,
+          "text": "哈基米",
+          "source_material_id": "p1_001",
+          "source_units": []
+        },
+        {
+          "start": 14.33,
+          "end": 17.52,
+          "text": "哈基米哦南北绿豆",
+          "source_material_id": "p1_001",
+          "source_units": []
+        }
+      ]
+    },
+    {
+      "name": "medium",
+      "label": "中",
+      "segments": [
+        {
+          "start": 0.05,
+          "end": 1.23,
+          "text": "哈基米哈基米",
+          "source_material_id": "p1_001",
+          "source_units": [
+            {
+              "start": 0.05,
+              "end": 0.75,
+              "text": "哈基米"
+            },
+            {
+              "start": 0.78,
+              "end": 1.23,
+              "text": "哈基米"
+            },
+            {
+              "start": 1.27,
+              "end": 2.58,
+              "text": "哈基米"
+            }
+          ]
+        },
+        {
+          "start": 1.27,
+          "end": 2.58,
+          "text": "哈基米",
+          "source_material_id": "p1_001",
+          "source_units": [
+            {
+              "start": 1.27,
+              "end": 2.58,
+              "text": "哈基米"
+            }
+          ]
+        },
+        {
+          "start": 2.64,
+          "end": 5.95,
+          "text": "哈基米哦南北绿豆",
+          "source_material_id": "p1_001",
+          "source_units": [
+            {
+              "start": 2.64,
+              "end": 5.95,
+              "text": "哈基米哦南北绿豆"
+            },
+            {
+              "start": 5.85,
+              "end": 6.61,
+              "text": "阿西噶"
+            },
+            {
+              "start": 6.64,
+              "end": 7.07,
+              "text": "阿西噶"
+            },
+            {
+              "start": 7.16,
+              "end": 8.41,
+              "text": "阿西噶"
+            }
+          ]
+        },
+        {
+          "start": 5.85,
+          "end": 7.07,
+          "text": "阿西噶阿西噶",
+          "source_material_id": "p1_001",
+          "source_units": [
+            {
+              "start": 5.85,
+              "end": 6.61,
+              "text": "阿西噶"
+            },
+            {
+              "start": 6.64,
+              "end": 7.07,
+              "text": "阿西噶"
+            }
+          ]
+        },
+        {
+          "start": 7.16,
+          "end": 8.41,
+          "text": "阿西噶",
+          "source_material_id": "p1_001",
+          "source_units": [
+            {
+              "start": 7.16,
+              "end": 8.41,
+              "text": "阿西噶"
+            }
+          ]
+        },
+        {
+          "start": 8.57,
+          "end": 11.6,
+          "text": "哈呀库那路",
+          "source_material_id": "p1_001",
+          "source_units": [
+            {
+              "start": 8.57,
+              "end": 11.6,
+              "text": "哈呀库那路"
+            },
+            {
+              "start": 11.62,
+              "end": 12.37,
+              "text": "哈基米"
+            },
+            {
+              "start": 12.4,
+              "end": 12.91,
+              "text": "哈基米"
+            },
+            {
+              "start": 12.94,
+              "end": 14.14,
+              "text": "哈基米"
+            }
+          ]
+        },
+        {
+          "start": 11.62,
+          "end": 12.91,
+          "text": "哈基米哈基米",
+          "source_material_id": "p1_001",
+          "source_units": [
+            {
+              "start": 11.62,
+              "end": 12.37,
+              "text": "哈基米"
+            },
+            {
+              "start": 12.4,
+              "end": 12.91,
+              "text": "哈基米"
+            }
+          ]
+        },
+        {
+          "start": 12.94,
+          "end": 14.14,
+          "text": "哈基米",
+          "source_material_id": "p1_001",
+          "source_units": [
+            {
+              "start": 12.94,
+              "end": 14.14,
+              "text": "哈基米"
+            }
+          ]
+        },
+        {
+          "start": 14.33,
+          "end": 17.52,
+          "text": "哈基米哦南北绿豆",
+          "source_material_id": "p1_001",
+          "source_units": [
+            {
+              "start": 14.33,
+              "end": 17.52,
+              "text": "哈基米哦南北绿豆"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "long",
+      "label": "长",
+      "segments": [
+        {
+          "start": 0.05,
+          "end": 2.58,
+          "text": "哈基米哈基米哈基米",
+          "source_material_id": "p1_001",
+          "source_units": [
+            {
+              "start": 0.05,
+              "end": 0.75,
+              "text": "哈基米"
+            },
+            {
+              "start": 0.78,
+              "end": 1.23,
+              "text": "哈基米"
+            },
+            {
+              "start": 1.27,
+              "end": 2.58,
+              "text": "哈基米"
+            }
+          ]
+        },
+        {
+          "start": 2.64,
+          "end": 8.41,
+          "text": "哈基米哦南北绿豆阿西噶阿西噶阿西噶",
+          "source_material_id": "p1_001",
+          "source_units": [
+            {
+              "start": 2.64,
+              "end": 5.95,
+              "text": "哈基米哦南北绿豆"
+            },
+            {
+              "start": 5.85,
+              "end": 6.61,
+              "text": "阿西噶"
+            },
+            {
+              "start": 6.64,
+              "end": 7.07,
+              "text": "阿西噶"
+            },
+            {
+              "start": 7.16,
+              "end": 8.41,
+              "text": "阿西噶"
+            }
+          ]
+        },
+        {
+          "start": 8.57,
+          "end": 14.14,
+          "text": "哈呀库那路哈基米哈基米哈基米",
+          "source_material_id": "p1_001",
+          "source_units": [
+            {
+              "start": 8.57,
+              "end": 11.6,
+              "text": "哈呀库那路"
+            },
+            {
+              "start": 11.62,
+              "end": 12.37,
+              "text": "哈基米"
+            },
+            {
+              "start": 12.4,
+              "end": 12.91,
+              "text": "哈基米"
+            },
+            {
+              "start": 12.94,
+              "end": 14.14,
+              "text": "哈基米"
+            }
+          ]
+        },
+        {
+          "start": 14.33,
+          "end": 17.52,
+          "text": "哈基米哦南北绿豆",
+          "source_material_id": "p1_001",
+          "source_units": [
+            {
+              "start": 14.33,
+              "end": 17.52,
+              "text": "哈基米哦南北绿豆"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

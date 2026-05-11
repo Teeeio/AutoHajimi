@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "exported_at": "2026-05-11T06:48:02.419Z",
+  "mode": "unit",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_007_啊，都几点了还不起床。这才几点啊？我再睡一会儿。妈妈酱，大过年的不用打扫卫生的，外面的对联不用贴.wav",
+  "source_json_path": "data/units/BV1QZgzzGEBK_manual/p1_007.units.draft.json",
+  "source_material_id": "p1_007",
+  "source_material_text": "啊，都几点了还不起床。这才几点啊？我再睡一会儿。妈妈酱，大过年的不用打扫卫生的，外面的对联不用贴的。我知道了，妈妈酱 。",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "asset_id": "p1_007",
+  "asr": {
+    "source_material_id": "p1_007",
+    "source_material_text": "啊，都几点了还不起床。这才几点啊？我再睡一会儿。妈妈酱，大过年的不用打扫卫生的，外面的对联不用贴的。我知道了，妈妈酱 。",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_007_啊，都几点了还不起床。这才几点啊？我再睡一会儿。妈妈酱，大过年的不用打扫卫生的，外面的对联不用贴.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "start": 0.292,
+        "end": 1.632,
+        "text": "啊 ",
+        "source_material_id": "p1_007"
+      },
+      {
+        "start": 1.97,
+        "end": 3.13,
+        "text": "都几点了",
+        "source_material_id": "p1_007"
+      },
+      {
+        "start": 3.128,
+        "end": 4.468,
+        "text": "还不起床",
+        "source_material_id": "p1_007"
+      },
+      {
+        "start": 6.2,
+        "end": 8.02,
+        "text": "这才几点啊 ",
+        "source_material_id": "p1_007"
+      },
+      {
+        "start": 9.59,
+        "end": 10.661,
+        "text": "妈妈酱",
+        "source_material_id": "p1_007"
+      }
+    ]
+  },
+  "lab": {
+    "source_material_id": "p1_007",
+    "source_material_text": "啊，都几点了还不起床。这才几点啊？我再睡一会儿。妈妈酱，大过年的不用打扫卫生的，外面的对联不用贴的。我知道了，妈妈酱 。",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_007_啊，都几点了还不起床。这才几点啊？我再睡一会儿。妈妈酱，大过年的不用打扫卫生的，外面的对联不用贴.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "text": "啊 ",
+        "type": "phrase",
+        "start_sec": 0.292,
+        "end_sec": 1.632,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      },
+      {
+        "text": "都几点了",
+        "type": "phrase",
+        "start_sec": 1.97,
+        "end_sec": 3.13,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      },
+      {
+        "text": "还不起床",
+        "type": "phrase",
+        "start_sec": 3.128,
+        "end_sec": 4.468,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      },
+      {
+        "text": "这才几点啊 ",
+        "type": "phrase",
+        "start_sec": 6.2,
+        "end_sec": 8.02,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      },
+      {
+        "text": "妈妈酱",
+        "type": "phrase",
+        "start_sec": 9.59,
+        "end_sec": 10.661,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      }
+    ]
+  }
+}

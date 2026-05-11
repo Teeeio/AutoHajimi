@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "segmentation_level": "unit",
+  "draft_source": "manual_export",
+  "manual_project_path": "data/json/p1_009.manual.units.project.json",
+  "source_material_id": "p1_009",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_009_丫丫，我们来接你回家啦。.wav",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "source_text": "丫丫，我们来接你回家啦。",
+  "segments": [
+    {
+      "start": 0.079,
+      "end": 1.24,
+      "text": "丫丫"
+    },
+    {
+      "start": 1.525,
+      "end": 4.17,
+      "text": "我们来接你回家啦"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "source_id": "BV1QZgzzGEBK_p1_004_曼波曼波，哦买提曼波，哇塞曼波，哦买提曼波，咋不咋不，耶哒耶哒，哦买提曼波。",
+  "segments": [
+    {
+      "text": "曼波曼波，哦买提曼波，哇塞曼波，哦买提曼波，咋不咋不，耶哒耶哒，哦买提曼波。",
+      "type": "phrase",
+      "start_sec": 0.0,
+      "end_sec": 12.07,
+      "recognizability": 0.55,
+      "stretchability": 0.55,
+      "repeatability": 0.45,
+      "roughness": 0.6
+    }
+  ]
+}

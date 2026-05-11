@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hakimi-guichu-autotuner"
+name = "hajimi-guichu-autotuner"
 version = "0.1.0"
 description = "Old-school meme audio autotuner and REAPER project exporter."
 readme = "README.md"

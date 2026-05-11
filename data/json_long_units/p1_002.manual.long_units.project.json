@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "exported_at": "2026-05-11T03:48:16.083Z",
+  "mode": "long_unit",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_002_曼波曼波，欧玛吉利曼波。哇塞曼波，欧玛吉利曼波。打不打不_，耶哒耶哒，欧玛吉利曼波。.wav",
+  "source_json_path": "data/units/BV1QZgzzGEBK_manual/p1_002.units.draft.json",
+  "source_material_id": "p1_002",
+  "source_material_text": "曼波曼波，欧玛吉利曼波。哇塞曼波，欧玛吉利曼波。打不打不  ，耶哒耶哒，欧玛吉利曼波。",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "asset_id": "p1_002",
+  "asr": {
+    "source_material_id": "p1_002",
+    "source_material_text": "曼波曼波，欧玛吉利曼波。哇塞曼波，欧玛吉利曼波。打不打不  ，耶哒耶哒，欧玛吉利曼波。",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_002_曼波曼波，欧玛吉利曼波。哇塞曼波，欧玛吉利曼波。打不打不_，耶哒耶哒，欧玛吉利曼波。.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 0.86,
+        "text": "曼波",
+        "source_material_id": "p1_002",
+        "source_units": [
+          {
+            "start": 0.0,
+            "end": 0.86,
+            "text": "曼波"
+          }
+        ]
+      },
+      {
+        "start": 0.93,
+        "end": 1.77,
+        "text": "欧玛吉利曼波",
+        "source_material_id": "p1_002",
+        "source_units": [
+          {
+            "start": 0.93,
+            "end": 1.77,
+            "text": "欧玛吉利曼波"
+          }
+        ]
+      },
+      {
+        "start": 2.164,
+        "end": 3.84,
+        "text": "曼波",
+        "source_material_id": "p1_002",
+        "source_units": [
+          {
+            "start": 2.164,
+            "end": 3.84,
+            "text": "曼波"
+          }
+        ]
+      },
+      {
+        "start": 4.103,
+        "end": 5.88,
+        "text": "哇 咻曼波  耶哒耶哒",
+        "source_material_id": "p1_002",
+        "source_units": [
+          {
+            "start": 4.103,
+            "end": 5.88,
+            "text": "哇 咻曼波  耶哒耶哒"
+          }
+        ]
+      },
+      {
+        "start": 6.198,
+        "end": 7.83,
+        "text": "欧玛吉利曼波",
+        "source_material_id": "p1_002",
+        "source_units": [
+          {
+            "start": 6.198,
+            "end": 7.83,
+            "text": "欧玛吉利曼波"
+          }
+        ]
+      },
+      {
+        "start": 8.31,
+        "end": 9.57,
+        "text": "打不打不 ",
+        "source_material_id": "p1_002",
+        "source_units": [
+          {
+            "start": 8.31,
+            "end": 9.57,
+            "text": "打不打不 "
+          }
+        ]
+      },
+      {
+        "start": 9.617,
+        "end": 10.77,
+        "text": "优拉优拉",
+        "source_material_id": "p1_002",
+        "source_units": [
+          {
+            "start": 9.617,
+            "end": 10.77,
+            "text": "优拉优拉"
+          }
+        ]
+      },
+      {
+        "start": 10.74,
+        "end": 12.34,
+        "text": "欧玛吉利曼波",
+        "source_material_id": "p1_002",
+        "source_units": [
+          {
+            "start": 10.74,
+            "end": 12.34,
+            "text": "欧玛吉利曼波"
+          }
+        ]
+      }
+    ]
+  },
+  "lab": {
+    "source_material_id": "p1_002",
+    "source_material_text": "曼波曼波，欧玛吉利曼波。哇塞曼波，欧玛吉利曼波。打不打不  ，耶哒耶哒，欧玛吉利曼波。",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_002_曼波曼波，欧玛吉利曼波。哇塞曼波，欧玛吉利曼波。打不打不_，耶哒耶哒，欧玛吉利曼波。.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "text": "曼波",
+        "type": "phrase",
+        "start_sec": 0.0,
+        "end_sec": 0.86,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 0.0,
+            "end": 0.86,
+            "text": "曼波"
+          }
+        ]
+      },
+      {
+        "text": "欧玛吉利曼波",
+        "type": "phrase",
+        "start_sec": 0.93,
+        "end_sec": 1.77,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 0.93,
+            "end": 1.77,
+            "text": "欧玛吉利曼波"
+          }
+        ]
+      },
+      {
+        "text": "曼波",
+        "type": "phrase",
+        "start_sec": 2.164,
+        "end_sec": 3.84,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 2.164,
+            "end": 3.84,
+            "text": "曼波"
+          }
+        ]
+      },
+      {
+        "text": "哇 咻曼波  耶哒耶哒",
+        "type": "phrase",
+        "start_sec": 4.103,
+        "end_sec": 5.88,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 4.103,
+            "end": 5.88,
+            "text": "哇 咻曼波  耶哒耶哒"
+          }
+        ]
+      },
+      {
+        "text": "欧玛吉利曼波",
+        "type": "phrase",
+        "start_sec": 6.198,
+        "end_sec": 7.83,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 6.198,
+            "end": 7.83,
+            "text": "欧玛吉利曼波"
+          }
+        ]
+      },
+      {
+        "text": "打不打不 ",
+        "type": "phrase",
+        "start_sec": 8.31,
+        "end_sec": 9.57,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 8.31,
+            "end": 9.57,
+            "text": "打不打不 "
+          }
+        ]
+      },
+      {
+        "text": "优拉优拉",
+        "type": "phrase",
+        "start_sec": 9.617,
+        "end_sec": 10.77,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 9.617,
+            "end": 10.77,
+            "text": "优拉优拉"
+          }
+        ]
+      },
+      {
+        "text": "欧玛吉利曼波",
+        "type": "phrase",
+        "start_sec": 10.74,
+        "end_sec": 12.34,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 10.74,
+            "end": 12.34,
+            "text": "欧玛吉利曼波"
+          }
+        ]
+      }
+    ]
+  },
+  "derived_from": "data/json/p1_002.manual.units.project.json",
+  "merge_policy": {
+    "type": "repeat_adjacent_same_text",
+    "max_gap": 0.35,
+    "max_duration": 4.0,
+    "max_chars": 18
+  }
+}

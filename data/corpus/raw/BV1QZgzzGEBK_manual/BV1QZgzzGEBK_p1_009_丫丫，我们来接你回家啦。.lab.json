@@ -1,0 +1,15 @@
+{
+  "source_id": "BV1QZgzzGEBK_p1_009_丫丫，我们来接你回家啦。",
+  "segments": [
+    {
+      "text": "丫丫，我们来接你回家啦。",
+      "type": "phrase",
+      "start_sec": 0.0,
+      "end_sec": 5.72,
+      "recognizability": 0.55,
+      "stretchability": 0.55,
+      "repeatability": 0.45,
+      "roughness": 0.6
+    }
+  ]
+}

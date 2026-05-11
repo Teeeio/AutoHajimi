@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "exported_at": "2026-05-11T04:04:51.108Z",
+  "mode": "long_unit",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_004_楼上的下来搞核算！_dingdong_鸡，_dingdong_鸡。大狗大狗嚼嚼嚼。带身份身份证，.wav",
+  "source_json_path": "data/units/BV1QZgzzGEBK_manual/p1_004.units.draft.json",
+  "source_material_id": "p1_004",
+  "source_material_text": "楼上的下来搞核算！ 叮咚鸡，叮咚鸡。大狗大狗嚼嚼嚼。带身份身份证，一段一段带一段。叮咚鸡，叮咚鸡。大狗大狗嚼嚼嚼。带薯鸡带薯鸡，出示出示健康码",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "asset_id": "p1_004",
+  "asr": {
+    "source_material_id": "p1_004",
+    "source_material_text": "楼上的下来搞核算！ 叮咚鸡，叮咚鸡。大狗大狗嚼嚼嚼。带身份身份证，一段一段带一段。叮咚鸡，叮咚鸡。大狗大狗嚼嚼嚼。带薯鸡带薯鸡，出示出示健康码",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_004_楼上的下来搞核算！_dingdong_鸡，_dingdong_鸡。大狗大狗嚼嚼嚼。带身份身份证，.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.886,
+        "text": "楼上的下来搞核算！r",
+        "source_material_id": "p1_004",
+        "source_units": [
+          {
+            "start": 0.0,
+            "end": 2.886,
+            "text": "楼上的下来搞核算！r"
+          }
+        ]
+      },
+      {
+        "start": 2.886,
+        "end": 4.842,
+        "text": "叮咚鸡叮咚鸡",
+        "source_material_id": "p1_004",
+        "source_units": [
+          {
+            "start": 2.886,
+            "end": 3.9,
+            "text": " 叮咚鸡"
+          },
+          {
+            "start": 3.92,
+            "end": 4.842,
+            "text": " 叮咚鸡"
+          }
+        ]
+      },
+      {
+        "start": 4.9,
+        "end": 6.72,
+        "text": "大狗大狗嚼嚼嚼",
+        "source_material_id": "p1_004",
+        "source_units": [
+          {
+            "start": 4.9,
+            "end": 6.72,
+            "text": "大狗大狗嚼嚼嚼"
+          }
+        ]
+      },
+      {
+        "start": 6.77,
+        "end": 8.56,
+        "text": "带身份身份证",
+        "source_material_id": "p1_004",
+        "source_units": [
+          {
+            "start": 6.77,
+            "end": 8.56,
+            "text": "带身份身份证"
+          }
+        ]
+      },
+      {
+        "start": 8.62,
+        "end": 10.476,
+        "text": "一段一段带一段",
+        "source_material_id": "p1_004",
+        "source_units": [
+          {
+            "start": 8.62,
+            "end": 10.476,
+            "text": "一段一段带一段"
+          }
+        ]
+      },
+      {
+        "start": 10.476,
+        "end": 12.334,
+        "text": "叮咚鸡，叮咚鸡。",
+        "source_material_id": "p1_004",
+        "source_units": [
+          {
+            "start": 10.476,
+            "end": 12.334,
+            "text": "叮咚鸡，叮咚鸡。"
+          }
+        ]
+      },
+      {
+        "start": 12.334,
+        "end": 14.227,
+        "text": "大狗大狗嚼嚼嚼",
+        "source_material_id": "p1_004",
+        "source_units": [
+          {
+            "start": 12.334,
+            "end": 14.227,
+            "text": "大狗大狗嚼嚼嚼"
+          }
+        ]
+      },
+      {
+        "start": 14.227,
+        "end": 16.106,
+        "text": "带手机带手机",
+        "source_material_id": "p1_004",
+        "source_units": [
+          {
+            "start": 14.227,
+            "end": 16.106,
+            "text": "带手机带手机"
+          }
+        ]
+      },
+      {
+        "start": 16.124,
+        "end": 17.97,
+        "text": "出示出示健康码",
+        "source_material_id": "p1_004",
+        "source_units": [
+          {
+            "start": 16.124,
+            "end": 17.97,
+            "text": "出示出示健康码"
+          }
+        ]
+      }
+    ]
+  },
+  "lab": {
+    "source_material_id": "p1_004",
+    "source_material_text": "楼上的下来搞核算！ 叮咚鸡，叮咚鸡。大狗大狗嚼嚼嚼。带身份身份证，一段一段带一段。叮咚鸡，叮咚鸡。大狗大狗嚼嚼嚼。带薯鸡带薯鸡，出示出示健康码",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_004_楼上的下来搞核算！_dingdong_鸡，_dingdong_鸡。大狗大狗嚼嚼嚼。带身份身份证，.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "text": "楼上的下来搞核算！r",
+        "type": "phrase",
+        "start_sec": 0.0,
+        "end_sec": 2.886,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 0.0,
+            "end": 2.886,
+            "text": "楼上的下来搞核算！r"
+          }
+        ]
+      },
+      {
+        "text": "叮咚鸡叮咚鸡",
+        "type": "phrase",
+        "start_sec": 2.886,
+        "end_sec": 4.842,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.7,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 2.886,
+            "end": 3.9,
+            "text": " 叮咚鸡"
+          },
+          {
+            "start": 3.92,
+            "end": 4.842,
+            "text": " 叮咚鸡"
+          }
+        ]
+      },
+      {
+        "text": "大狗大狗嚼嚼嚼",
+        "type": "phrase",
+        "start_sec": 4.9,
+        "end_sec": 6.72,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 4.9,
+            "end": 6.72,
+            "text": "大狗大狗嚼嚼嚼"
+          }
+        ]
+      },
+      {
+        "text": "带身份身份证",
+        "type": "phrase",
+        "start_sec": 6.77,
+        "end_sec": 8.56,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 6.77,
+            "end": 8.56,
+            "text": "带身份身份证"
+          }
+        ]
+      },
+      {
+        "text": "一段一段带一段",
+        "type": "phrase",
+        "start_sec": 8.62,
+        "end_sec": 10.476,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 8.62,
+            "end": 10.476,
+            "text": "一段一段带一段"
+          }
+        ]
+      },
+      {
+        "text": "叮咚鸡，叮咚鸡。",
+        "type": "phrase",
+        "start_sec": 10.476,
+        "end_sec": 12.334,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 10.476,
+            "end": 12.334,
+            "text": "叮咚鸡，叮咚鸡。"
+          }
+        ]
+      },
+      {
+        "text": "大狗大狗嚼嚼嚼",
+        "type": "phrase",
+        "start_sec": 12.334,
+        "end_sec": 14.227,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 12.334,
+            "end": 14.227,
+            "text": "大狗大狗嚼嚼嚼"
+          }
+        ]
+      },
+      {
+        "text": "带手机带手机",
+        "type": "phrase",
+        "start_sec": 14.227,
+        "end_sec": 16.106,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 14.227,
+            "end": 16.106,
+            "text": "带手机带手机"
+          }
+        ]
+      },
+      {
+        "text": "出示出示健康码",
+        "type": "phrase",
+        "start_sec": 16.124,
+        "end_sec": 17.97,
+        "recognizability": 0.7,
+        "stretchability": 0.55,
+        "repeatability": 0.5,
+        "roughness": 0.6,
+        "source_units": [
+          {
+            "start": 16.124,
+            "end": 17.97,
+            "text": "出示出示健康码"
+          }
+        ]
+      }
+    ]
+  },
+  "derived_from": "data/json/p1_004.manual.units.project.json",
+  "merge_policy": {
+    "type": "repeat_adjacent_same_text",
+    "max_gap": 0.35,
+    "max_duration": 4.0,
+    "max_chars": 18
+  }
+}

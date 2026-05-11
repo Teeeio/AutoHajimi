@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "exported_at": "2026-05-11T06:53:24.979Z",
+  "mode": "unit",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_011_呵呵呵呵呵呵呵呵呵呵呵呵呵呵呵.wav",
+  "source_json_path": "data/units/BV1QZgzzGEBK_manual/p1_011.units.draft.json",
+  "source_material_id": "p1_011",
+  "source_material_text": "呵呵呵呵呵呵呵呵呵呵呵呵呵呵呵",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "asset_id": "p1_011",
+  "asr": {
+    "source_material_id": "p1_011",
+    "source_material_text": "呵呵呵呵呵呵呵呵呵呵呵呵呵呵呵",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_011_呵呵呵呵呵呵呵呵呵呵呵呵呵呵呵.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "start": 1.963,
+        "end": 3.78,
+        "text": "呵呵呵呵呵呵呵呵呵",
+        "source_material_id": "p1_011"
+      }
+    ]
+  },
+  "lab": {
+    "source_material_id": "p1_011",
+    "source_material_text": "呵呵呵呵呵呵呵呵呵呵呵呵呵呵呵",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_011_呵呵呵呵呵呵呵呵呵呵呵呵呵呵呵.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "text": "呵呵呵呵呵呵呵呵呵",
+        "type": "phrase",
+        "start_sec": 1.963,
+        "end_sec": 3.78,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      }
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "mode": "unit_tracks",
+  "asset_id": "p1_007",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_007_啊，都几点了还不起床。这才几点啊？我再睡一会儿。妈妈酱，大过年的不用打扫卫生的，外面的对联不用贴.wav",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "source_material_id": "p1_007",
+  "source_material_text": "啊，都几点了还不起床。这才几点啊？我再睡一会儿。妈妈酱，大过年的不用打扫卫生的，外面的对联不用贴的。我知道了，妈妈酱 。",
+  "derived_from": {
+    "short": "data/json/p1_007.manual.units.project.json",
+    "medium": "data/json_long_units/p1_007.manual.long_units.project.json"
+  },
+  "tracks": [
+    {
+      "name": "short",
+      "label": "短",
+      "segments": [
+        {
+          "start": 0.292,
+          "end": 1.632,
+          "text": "啊 ",
+          "source_material_id": "p1_007",
+          "source_units": []
+        },
+        {
+          "start": 1.97,
+          "end": 3.13,
+          "text": "都几点了",
+          "source_material_id": "p1_007",
+          "source_units": []
+        },
+        {
+          "start": 3.128,
+          "end": 4.468,
+          "text": "还不起床",
+          "source_material_id": "p1_007",
+          "source_units": []
+        },
+        {
+          "start": 6.2,
+          "end": 8.02,
+          "text": "这才几点啊 ",
+          "source_material_id": "p1_007",
+          "source_units": []
+        },
+        {
+          "start": 9.59,
+          "end": 10.661,
+          "text": "妈妈酱",
+          "source_material_id": "p1_007",
+          "source_units": []
+        }
+      ]
+    },
+    {
+      "name": "medium",
+      "label": "中",
+      "segments": [
+        {
+          "start": 0.292,
+          "end": 1.632,
+          "text": "啊 ",
+          "source_material_id": "p1_007",
+          "source_units": [
+            {
+              "start": 0.292,
+              "end": 1.632,
+              "text": "啊 "
+            },
+            {
+              "start": 1.97,
+              "end": 3.13,
+              "text": "都几点了"
+            },
+            {
+              "start": 3.128,
+              "end": 4.468,
+              "text": "还不起床"
+            }
+          ]
+        },
+        {
+          "start": 1.97,
+          "end": 3.13,
+          "text": "都几点了",
+          "source_material_id": "p1_007",
+          "source_units": [
+            {
+              "start": 1.97,
+              "end": 3.13,
+              "text": "都几点了"
+            }
+          ]
+        },
+        {
+          "start": 3.128,
+          "end": 4.468,
+          "text": "还不起床",
+          "source_material_id": "p1_007",
+          "source_units": [
+            {
+              "start": 3.128,
+              "end": 4.468,
+              "text": "还不起床"
+            }
+          ]
+        },
+        {
+          "start": 6.2,
+          "end": 8.02,
+          "text": "这才几点啊 ",
+          "source_material_id": "p1_007",
+          "source_units": [
+            {
+              "start": 6.2,
+              "end": 8.02,
+              "text": "这才几点啊 "
+            }
+          ]
+        },
+        {
+          "start": 9.59,
+          "end": 10.661,
+          "text": "妈妈酱",
+          "source_material_id": "p1_007",
+          "source_units": [
+            {
+              "start": 9.59,
+              "end": 10.661,
+              "text": "妈妈酱"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "long",
+      "label": "长",
+      "segments": [
+        {
+          "start": 0.292,
+          "end": 4.468,
+          "text": "啊都几点了还不起床",
+          "source_material_id": "p1_007",
+          "source_units": [
+            {
+              "start": 0.292,
+              "end": 1.632,
+              "text": "啊 "
+            },
+            {
+              "start": 1.97,
+              "end": 3.13,
+              "text": "都几点了"
+            },
+            {
+              "start": 3.128,
+              "end": 4.468,
+              "text": "还不起床"
+            }
+          ]
+        },
+        {
+          "start": 6.2,
+          "end": 8.02,
+          "text": "这才几点啊 ",
+          "source_material_id": "p1_007",
+          "source_units": [
+            {
+              "start": 6.2,
+              "end": 8.02,
+              "text": "这才几点啊 "
+            }
+          ]
+        },
+        {
+          "start": 9.59,
+          "end": 10.661,
+          "text": "妈妈酱",
+          "source_material_id": "p1_007",
+          "source_units": [
+            {
+              "start": 9.59,
+              "end": 10.661,
+              "text": "妈妈酱"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

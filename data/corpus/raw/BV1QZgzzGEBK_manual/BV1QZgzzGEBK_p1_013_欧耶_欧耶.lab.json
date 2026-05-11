@@ -1,0 +1,15 @@
+{
+  "source_id": "BV1QZgzzGEBK_p1_013_欧耶_欧耶",
+  "segments": [
+    {
+      "text": "欧耶 欧耶",
+      "type": "phrase",
+      "start_sec": 0.0,
+      "end_sec": 2.249,
+      "recognizability": 0.55,
+      "stretchability": 0.55,
+      "repeatability": 0.45,
+      "roughness": 0.6
+    }
+  ]
+}

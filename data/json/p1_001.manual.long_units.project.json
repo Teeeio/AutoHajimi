@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "exported_at": "2026-05-11T07:22:04.421Z",
+  "mode": "unit",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_001_哈基米哈基米哈基米，哈基米哦南北绿豆。阿西噶阿西噶阿西噶，哈呀库那路。哈基米哈基米哈基米，哈基米.wav",
+  "source_json_path": "data/json_long_units/p1_001.manual.long_units.project.json",
+  "source_material_id": "p1_001",
+  "source_material_text": "哈基米哈基米哈基米，哈基米哦南北绿豆。阿西噶阿西噶阿西噶，哈呀库那路。哈基米哈基米哈基米，哈基米哦南北绿豆。",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "asset_id": "p1_001",
+  "asr": {
+    "source_material_id": "p1_001",
+    "source_material_text": "哈基米哈基米哈基米，哈基米哦南北绿豆。阿西噶阿西噶阿西噶，哈呀库那路。哈基米哈基米哈基米，哈基米哦南北绿豆。",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_001_哈基米哈基米哈基米，哈基米哦南北绿豆。阿西噶阿西噶阿西噶，哈呀库那路。哈基米哈基米哈基米，哈基米.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "start": 0.05,
+        "end": 2.58,
+        "text": "哈基米哈基米哈基米",
+        "source_material_id": "p1_001"
+      },
+      {
+        "start": 2.64,
+        "end": 5.95,
+        "text": "哈基米哦南北绿豆",
+        "source_material_id": "p1_001"
+      },
+      {
+        "start": 5.85,
+        "end": 11.6,
+        "text": "阿西噶阿西噶阿西噶，哈呀库那路",
+        "source_material_id": "p1_001"
+      },
+      {
+        "start": 11.62,
+        "end": 17.52,
+        "text": "哈基米哈基米哈基米哈基米哦南北绿豆",
+        "source_material_id": "p1_001"
+      }
+    ]
+  },
+  "lab": {
+    "source_material_id": "p1_001",
+    "source_material_text": "哈基米哈基米哈基米，哈基米哦南北绿豆。阿西噶阿西噶阿西噶，哈呀库那路。哈基米哈基米哈基米，哈基米哦南北绿豆。",
+    "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_001_哈基米哈基米哈基米，哈基米哦南北绿豆。阿西噶阿西噶阿西噶，哈呀库那路。哈基米哈基米哈基米，哈基米.wav",
+    "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+    "segments": [
+      {
+        "text": "哈基米哈基米哈基米",
+        "type": "phrase",
+        "start_sec": 0.05,
+        "end_sec": 2.58,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      },
+      {
+        "text": "哈基米哦南北绿豆",
+        "type": "phrase",
+        "start_sec": 2.64,
+        "end_sec": 5.95,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      },
+      {
+        "text": "阿西噶阿西噶阿西噶，哈呀库那路",
+        "type": "phrase",
+        "start_sec": 5.85,
+        "end_sec": 11.6,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      },
+      {
+        "text": "哈基米哈基米哈基米哈基米哦南北绿豆",
+        "type": "phrase",
+        "start_sec": 11.62,
+        "end_sec": 17.52,
+        "recognizability": 0.65,
+        "stretchability": 0.55,
+        "repeatability": 0.45,
+        "roughness": 0.6
+      }
+    ]
+  }
+}

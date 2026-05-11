@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "mode": "unit_tracks",
+  "asset_id": "p1_005",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_005_咪。离离原上咪，一岁一咪咪。野火哈基米，春风吹又咪。.wav",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "source_material_id": "p1_005",
+  "source_material_text": "咪。离离原上咪，一岁一咪咪。野火哈基米，春风吹又咪。",
+  "derived_from": {
+    "short": "data/json/p1_005.manual.units.project.json",
+    "medium": "data/json_long_units/p1_005.manual.long_units.project.json"
+  },
+  "tracks": [
+    {
+      "name": "short",
+      "label": "短",
+      "segments": [
+        {
+          "start": 0.196,
+          "end": 0.712,
+          "text": "咪",
+          "source_material_id": "p1_005",
+          "source_units": []
+        },
+        {
+          "start": 1.26,
+          "end": 3.05,
+          "text": "离离原上咪",
+          "source_material_id": "p1_005",
+          "source_units": []
+        },
+        {
+          "start": 3.2,
+          "end": 5.16,
+          "text": "一岁一咪咪",
+          "source_material_id": "p1_005",
+          "source_units": []
+        },
+        {
+          "start": 5.187,
+          "end": 7.04,
+          "text": "野火哈基米",
+          "source_material_id": "p1_005",
+          "source_units": []
+        },
+        {
+          "start": 7.208,
+          "end": 9.346,
+          "text": "春风吹又咪",
+          "source_material_id": "p1_005",
+          "source_units": []
+        }
+      ]
+    },
+    {
+      "name": "medium",
+      "label": "中",
+      "segments": [
+        {
+          "start": 0.196,
+          "end": 0.712,
+          "text": "咪",
+          "source_material_id": "p1_005",
+          "source_units": [
+            {
+              "start": 0.196,
+              "end": 0.712,
+              "text": "咪"
+            },
+            {
+              "start": 1.26,
+              "end": 3.05,
+              "text": "离离原上咪"
+            }
+          ]
+        },
+        {
+          "start": 1.26,
+          "end": 3.05,
+          "text": "离离原上咪",
+          "source_material_id": "p1_005",
+          "source_units": [
+            {
+              "start": 1.26,
+              "end": 3.05,
+              "text": "离离原上咪"
+            }
+          ]
+        },
+        {
+          "start": 3.2,
+          "end": 5.16,
+          "text": "一岁一咪咪",
+          "source_material_id": "p1_005",
+          "source_units": [
+            {
+              "start": 3.2,
+              "end": 5.16,
+              "text": "一岁一咪咪"
+            }
+          ]
+        },
+        {
+          "start": 5.187,
+          "end": 7.04,
+          "text": "野火哈基米",
+          "source_material_id": "p1_005",
+          "source_units": [
+            {
+              "start": 5.187,
+              "end": 7.04,
+              "text": "野火哈基米"
+            }
+          ]
+        },
+        {
+          "start": 7.208,
+          "end": 9.346,
+          "text": "春风吹又咪",
+          "source_material_id": "p1_005",
+          "source_units": [
+            {
+              "start": 7.208,
+              "end": 9.346,
+              "text": "春风吹又咪"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "long",
+      "label": "长",
+      "segments": [
+        {
+          "start": 0.196,
+          "end": 3.05,
+          "text": "咪离离原上咪",
+          "source_material_id": "p1_005",
+          "source_units": [
+            {
+              "start": 0.196,
+              "end": 0.712,
+              "text": "咪"
+            },
+            {
+              "start": 1.26,
+              "end": 3.05,
+              "text": "离离原上咪"
+            }
+          ]
+        },
+        {
+          "start": 3.2,
+          "end": 5.16,
+          "text": "一岁一咪咪",
+          "source_material_id": "p1_005",
+          "source_units": [
+            {
+              "start": 3.2,
+              "end": 5.16,
+              "text": "一岁一咪咪"
+            }
+          ]
+        },
+        {
+          "start": 5.187,
+          "end": 7.04,
+          "text": "野火哈基米",
+          "source_material_id": "p1_005",
+          "source_units": [
+            {
+              "start": 5.187,
+              "end": 7.04,
+              "text": "野火哈基米"
+            }
+          ]
+        },
+        {
+          "start": 7.208,
+          "end": 9.346,
+          "text": "春风吹又咪",
+          "source_material_id": "p1_005",
+          "source_units": [
+            {
+              "start": 7.208,
+              "end": 9.346,
+              "text": "春风吹又咪"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

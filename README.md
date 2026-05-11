@@ -1,4 +1,4 @@
-# Hakimi Guichu Autotuner
+# Hajimi Guichu Autotuner
 
 Old-school meme audio arranger prototype. It slices authorized meme audio into segments, maps those segments to target song slots, renders a hard-cut sampled `final.wav`, and exports editable timeline data plus a REAPER project.
 

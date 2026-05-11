@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "mode": "unit_tracks",
+  "asset_id": "p1_014",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_014_我草，我草，bin.wav",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "source_material_id": "p1_014",
+  "source_material_text": "我草，我草，bin",
+  "derived_from": {
+    "short": "data/json/p1_014.manual.units.project.json",
+    "medium": "data/json_long_units/p1_014.manual.long_units.project.json"
+  },
+  "tracks": [
+    {
+      "name": "short",
+      "label": "短",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.83,
+          "text": "我草",
+          "source_material_id": "p1_014",
+          "source_units": []
+        },
+        {
+          "start": 2.116,
+          "end": 3.93,
+          "text": "我草 冰！",
+          "source_material_id": "p1_014",
+          "source_units": []
+        },
+        {
+          "start": 2.22,
+          "end": 2.86,
+          "text": "我草",
+          "source_material_id": "p1_014",
+          "source_units": []
+        },
+        {
+          "start": 2.92,
+          "end": 3.91,
+          "text": "冰",
+          "source_material_id": "p1_014",
+          "source_units": []
+        }
+      ]
+    },
+    {
+      "name": "medium",
+      "label": "中",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.83,
+          "text": "我草",
+          "source_material_id": "p1_014",
+          "source_units": [
+            {
+              "start": 0.0,
+              "end": 0.83,
+              "text": "我草"
+            }
+          ]
+        },
+        {
+          "start": 2.116,
+          "end": 3.93,
+          "text": "我草 冰！",
+          "source_material_id": "p1_014",
+          "source_units": [
+            {
+              "start": 2.116,
+              "end": 3.93,
+              "text": "我草 冰！"
+            }
+          ]
+        },
+        {
+          "start": 2.22,
+          "end": 2.86,
+          "text": "我草",
+          "source_material_id": "p1_014",
+          "source_units": [
+            {
+              "start": 2.22,
+              "end": 2.86,
+              "text": "我草"
+            },
+            {
+              "start": 2.92,
+              "end": 3.91,
+              "text": "冰"
+            }
+          ]
+        },
+        {
+          "start": 2.92,
+          "end": 3.91,
+          "text": "冰",
+          "source_material_id": "p1_014",
+          "source_units": [
+            {
+              "start": 2.92,
+              "end": 3.91,
+              "text": "冰"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "long",
+      "label": "长",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.83,
+          "text": "我草",
+          "source_material_id": "p1_014",
+          "source_units": [
+            {
+              "start": 0.0,
+              "end": 0.83,
+              "text": "我草"
+            }
+          ]
+        },
+        {
+          "start": 2.116,
+          "end": 3.93,
+          "text": "我草 冰！",
+          "source_material_id": "p1_014",
+          "source_units": [
+            {
+              "start": 2.116,
+              "end": 3.93,
+              "text": "我草 冰！"
+            }
+          ]
+        },
+        {
+          "start": 2.22,
+          "end": 3.91,
+          "text": "我草冰",
+          "source_material_id": "p1_014",
+          "source_units": [
+            {
+              "start": 2.22,
+              "end": 2.86,
+              "text": "我草"
+            },
+            {
+              "start": 2.92,
+              "end": 3.91,
+              "text": "冰"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

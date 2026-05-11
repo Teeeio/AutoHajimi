@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "mode": "unit_tracks",
+  "asset_id": "p1_006",
+  "source_id": "BV1QZgzzGEBK",
+  "part": "p1",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_006_你们是小丑吗？天天的哈基米哈基米哈基米哈基米，你哈牛魔啊，啊米诺斯。天天的哈基米哈基米，猫猫猫猫.wav",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "source_material_id": "p1_006",
+  "source_material_text": "你们是小丑吗？天天的哈基米哈基米哈基米哈基米，你哈牛魔啊，啊米诺斯。天天的哈基米哈基米，猫猫猫猫猫的哈基米，我真的醉了服了我阿米诺，你们傻逼吗？阿米诺，哈喽啊，现在叫叫叫哈基米，哈牛魔啊米诺斯 。",
+  "derived_from": {
+    "short": "data/json/p1_006.manual.units.project.json",
+    "medium": "data/json_long_units/p1_006.manual.long_units.project.json"
+  },
+  "tracks": [
+    {
+      "name": "short",
+      "label": "短",
+      "segments": [
+        {
+          "start": 0.04,
+          "end": 1.11,
+          "text": "你们是小丑吗",
+          "source_material_id": "p1_006",
+          "source_units": []
+        },
+        {
+          "start": 1.14,
+          "end": 3.25,
+          "text": "天天在这里哈基米哈基米哈基米",
+          "source_material_id": "p1_006",
+          "source_units": []
+        },
+        {
+          "start": 3.55,
+          "end": 5.77,
+          "text": "你哈牛魔啊我啊米诺斯",
+          "source_material_id": "p1_006",
+          "source_units": []
+        },
+        {
+          "start": 6.08,
+          "end": 8.76,
+          "text": "天天在那里哈基米哈你马马马马了个哈基米",
+          "source_material_id": "p1_006",
+          "source_units": []
+        },
+        {
+          "start": 9.02,
+          "end": 11.25,
+          "text": "我真的醉了服了我啊米诺斯",
+          "source_material_id": "p1_006",
+          "source_units": []
+        },
+        {
+          "start": 11.26,
+          "end": 13.52,
+          "text": "你们是傻逼吗 啊米诺斯",
+          "source_material_id": "p1_006",
+          "source_units": []
+        },
+        {
+          "start": 14.45,
+          "end": 17.08,
+          "text": "天天在那里叫叫叫叫哈基米 哈牛魔",
+          "source_material_id": "p1_006",
+          "source_units": []
+        },
+        {
+          "start": 17.065,
+          "end": 18.004,
+          "text": "啊米诺斯",
+          "source_material_id": "p1_006",
+          "source_units": []
+        }
+      ]
+    },
+    {
+      "name": "medium",
+      "label": "中",
+      "segments": [
+        {
+          "start": 0.04,
+          "end": 1.11,
+          "text": "你们是小丑吗",
+          "source_material_id": "p1_006",
+          "source_units": [
+            {
+              "start": 0.04,
+              "end": 1.11,
+              "text": "你们是小丑吗"
+            },
+            {
+              "start": 1.14,
+              "end": 3.25,
+              "text": "天天在这里哈基米哈基米哈基米"
+            }
+          ]
+        },
+        {
+          "start": 1.14,
+          "end": 3.25,
+          "text": "天天在这里哈基米哈基米哈基米",
+          "source_material_id": "p1_006",
+          "source_units": [
+            {
+              "start": 1.14,
+              "end": 3.25,
+              "text": "天天在这里哈基米哈基米哈基米"
+            }
+          ]
+        },
+        {
+          "start": 3.55,
+          "end": 5.77,
+          "text": "你哈牛魔啊我啊米诺斯",
+          "source_material_id": "p1_006",
+          "source_units": [
+            {
+              "start": 3.55,
+              "end": 5.77,
+              "text": "你哈牛魔啊我啊米诺斯"
+            }
+          ]
+        },
+        {
+          "start": 6.08,
+          "end": 8.76,
+          "text": "天天在那里哈基米哈你马马马马了个哈基米",
+          "source_material_id": "p1_006",
+          "source_units": [
+            {
+              "start": 6.08,
+              "end": 8.76,
+              "text": "天天在那里哈基米哈你马马马马了个哈基米"
+            }
+          ]
+        },
+        {
+          "start": 9.02,
+          "end": 11.25,
+          "text": "我真的醉了服了我啊米诺斯",
+          "source_material_id": "p1_006",
+          "source_units": [
+            {
+              "start": 9.02,
+              "end": 11.25,
+              "text": "我真的醉了服了我啊米诺斯"
+            }
+          ]
+        },
+        {
+          "start": 11.26,
+          "end": 13.52,
+          "text": "你们是傻逼吗 啊米诺斯",
+          "source_material_id": "p1_006",
+          "source_units": [
+            {
+              "start": 11.26,
+              "end": 13.52,
+              "text": "你们是傻逼吗 啊米诺斯"
+            }
+          ]
+        },
+        {
+          "start": 14.45,
+          "end": 17.08,
+          "text": "天天在那里叫叫叫叫哈基米 哈牛魔",
+          "source_material_id": "p1_006",
+          "source_units": [
+            {
+              "start": 14.45,
+              "end": 17.08,
+              "text": "天天在那里叫叫叫叫哈基米 哈牛魔"
+            },
+            {
+              "start": 17.065,
+              "end": 18.004,
+              "text": "啊米诺斯"
+            }
+          ]
+        },
+        {
+          "start": 17.065,
+          "end": 18.004,
+          "text": "啊米诺斯",
+          "source_material_id": "p1_006",
+          "source_units": [
+            {
+              "start": 17.065,
+              "end": 18.004,
+              "text": "啊米诺斯"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "long",
+      "label": "长",
+      "segments": [
+        {
+          "start": 0.04,
+          "end": 3.25,
+          "text": "你们是小丑吗天天在这里哈基米哈基米哈基米",
+          "source_material_id": "p1_006",
+          "source_units": [
+            {
+              "start": 0.04,
+              "end": 1.11,
+              "text": "你们是小丑吗"
+            },
+            {
+              "start": 1.14,
+              "end": 3.25,
+              "text": "天天在这里哈基米哈基米哈基米"
+            }
+          ]
+        },
+        {
+          "start": 3.55,
+          "end": 5.77,
+          "text": "你哈牛魔啊我啊米诺斯",
+          "source_material_id": "p1_006",
+          "source_units": [
+            {
+              "start": 3.55,
+              "end": 5.77,
+              "text": "你哈牛魔啊我啊米诺斯"
+            }
+          ]
+        },
+        {
+          "start": 6.08,
+          "end": 8.76,
+          "text": "天天在那里哈基米哈你马马马马了个哈基米",
+          "source_material_id": "p1_006",
+          "source_units": [
+            {
+              "start": 6.08,
+              "end": 8.76,
+              "text": "天天在那里哈基米哈你马马马马了个哈基米"
+            }
+          ]
+        },
+        {
+          "start": 9.02,
+          "end": 11.25,
+          "text": "我真的醉了服了我啊米诺斯",
+          "source_material_id": "p1_006",
+          "source_units": [
+            {
+              "start": 9.02,
+              "end": 11.25,
+              "text": "我真的醉了服了我啊米诺斯"
+            }
+          ]
+        },
+        {
+          "start": 11.26,
+          "end": 13.52,
+          "text": "你们是傻逼吗 啊米诺斯",
+          "source_material_id": "p1_006",
+          "source_units": [
+            {
+              "start": 11.26,
+              "end": 13.52,
+              "text": "你们是傻逼吗 啊米诺斯"
+            }
+          ]
+        },
+        {
+          "start": 14.45,
+          "end": 18.004,
+          "text": "天天在那里叫叫叫叫哈基米哈牛魔啊米诺斯",
+          "source_material_id": "p1_006",
+          "source_units": [
+            {
+              "start": 14.45,
+              "end": 17.08,
+              "text": "天天在那里叫叫叫叫哈基米 哈牛魔"
+            },
+            {
+              "start": 17.065,
+              "end": 18.004,
+              "text": "啊米诺斯"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

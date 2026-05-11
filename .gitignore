@@ -3,9 +3,10 @@ __pycache__/
 .pytest_cache/
 pytest-cache-files-*/
 .tmp/
+.vscode/
 
-data/
 work/
+bailian_key.md
 *.wav
 *.flac
 *.mp3
@@ -13,6 +14,13 @@ work/
 *.m4a
 *.aiff
 *.aif
+
+# transient downloader / ASR metadata with signed URLs
+data/authorized_sources/**/p*.info.json
+data/authorized_sources/**/asr/*.task.json
+data/authorized_sources/**/asr/*.submit.json
+data/authorized_sources/**/asr/*.raw.json
+data/authorized_sources/**/asr/*_oss_url.txt
 
 dist/
 build/

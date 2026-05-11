@@ -2,7 +2,7 @@
 
 版本：v0.1  
 目标读者：Coding Agent / 后端音频工程 Agent / 原型开发 Agent  
-项目代号：`hakimi-guichu-autotuner`  
+项目代号：`hajimi-guichu-autotuner`  
 核心定位：**自动化古法鬼畜剪辑器，不是 AI 无缝歌声生成器。**
 
 ---
@@ -111,7 +111,7 @@ CLI/API：
 建议生成如下仓库结构：
 
 ```text
-hakimi-guichu-autotuner/
+hajimi-guichu-autotuner/
   README.md
   pyproject.toml
   requirements.txt
@@ -524,8 +524,8 @@ def ensure_wav(input_path: str, output_path: str, sr: int = 44100) -> str:
 
 ```text
 data/corpus/raw/
-  hakimi_001.wav
-  hakimi_001.json
+  hajimi_001.wav
+  hajimi_001.json
   dingdongji_001.wav
   dingdongji_001.json
 ```
@@ -575,7 +575,7 @@ MVP 可以直接把每个 Segment 单独导出 wav，方便 renderer 和 RPP 引
 
 ```json
 {
-  "source_id": "hakimi_001",
+  "source_id": "hajimi_001",
   "segments": [
     {
       "text": "哈",
@@ -716,14 +716,14 @@ def midi_to_slots(midi_path: str, bpm: float | None = None) -> list[NoteSlot]:
 ```json
 {
   "nodes": [
-    {"id": "hakimi", "tags": ["宠物", "抽象"]},
+    {"id": "hajimi", "tags": ["宠物", "抽象"]},
     {"id": "dingdongji", "tags": ["哈基米", "回应"]},
     {"id": "pangbaobao", "tags": ["宠物", "可爱"]},
     {"id": "gaohesuan", "tags": ["口号", "抽象"]}
   ],
   "edges": [
-    {"from": "hakimi", "to": "dingdongji", "weight": 0.95, "type": "co_meme"},
-    {"from": "hakimi", "to": "pangbaobao", "weight": 0.75, "type": "same_scene"},
+    {"from": "hajimi", "to": "dingdongji", "weight": 0.95, "type": "co_meme"},
+    {"from": "hajimi", "to": "pangbaobao", "weight": 0.75, "type": "same_scene"},
     {"from": "pangbaobao", "to": "gaohesuan", "weight": 0.65, "type": "absurd_transition"}
   ]
 }
@@ -1161,7 +1161,7 @@ def rpp_item(event: TimelineEvent) -> str:
   "event_count": 1240,
   "segments_used": 87,
   "top_segments": [
-    ["hakimi_ha_001", 128],
+    ["hajimi_ha_001", 128],
     ["ding_002", 84]
   ],
   "estimated_peak_db": -0.7,
@@ -1616,8 +1616,8 @@ guichu make \
     {
       "event_id": "evt_000001",
       "track": "main_meme",
-      "segment_id": "hakimi_ha_001",
-      "source_path": "data/corpus/processed/segment_audio/hakimi_ha_001.wav",
+      "segment_id": "hajimi_ha_001",
+      "source_path": "data/corpus/processed/segment_audio/hajimi_ha_001.wav",
       "timeline_start_sec": 4.000,
       "timeline_end_sec": 4.180,
       "event_duration_sec": 0.180,
@@ -1659,7 +1659,7 @@ guichu make \
   "source_song_path": "data/songs/target.wav",
   "accompaniment_path": null,
   "metadata": {
-    "generator": "hakimi-guichu-autotuner",
+    "generator": "hajimi-guichu-autotuner",
     "version": "0.1"
   }
 }

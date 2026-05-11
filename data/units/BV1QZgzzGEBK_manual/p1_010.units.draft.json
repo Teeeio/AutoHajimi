@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "segmentation_level": "unit",
+  "draft_source": "manual_export",
+  "manual_project_path": "data/json/p1_010.manual.units.project.json",
+  "source_material_id": "p1_010",
+  "audio_path": "data/corpus/raw/BV1QZgzzGEBK_manual/BV1QZgzzGEBK_p1_010_你永远是中国人.wav",
+  "parent_audio_path": "data/authorized_sources/BV1QZgzzGEBK/p1.wav",
+  "source_text": "你永远是中国人",
+  "segments": [
+    {
+      "start": 0.033,
+      "end": 3.04,
+      "text": "你永远是中国人"
+    }
+  ]
+}
